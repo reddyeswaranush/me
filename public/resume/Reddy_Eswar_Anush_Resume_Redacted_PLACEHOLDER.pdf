@@ -1,0 +1,62 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1725 >>
+stream
+BT
+/F1 10 Tf
+50 760 Td
+15 TL
+(REDDY ESWAR ANUSH) Tj
+T* (Contact: [PHONE_REDACTED] | GitHub: github.com/reddyeswaranush | LinkedIn: linkedin.com/in/reddy-eswar) Tj
+T* ([PLACEHOLDER RESUME PDF - Replace public/resume/Reddy_Eswar_Anush_Resume_Redacted_PLACEHOLDER.pdf]) Tj
+T* () Tj
+T* (EDUCATION) Tj
+T* (National Institute of Technology Agartala | B.Tech CSE \(2023-2027 Expected\) | CGPA: 8.82) Tj
+T* (Sri Venkateswara Junior College | Class XI & XII \(2021-2023\) | Score: 93.8%) Tj
+T* () Tj
+T* (EXPERIENCE) Tj
+T* (Sigmoid Analytics | Incoming DE Intern & SDE Trainee \(Starting Jan 2027, Bengaluru\)) Tj
+T* (FluentGrid | Data Analytics Intern \(Jun 2026 - Aug 2026, Hybrid\)) Tj
+T* (Social Winter of Code \(SWoC\) | Open Source Contributor \(Jan 2026 - Mar 2026, Rank #29 / 4,000+\)) Tj
+T* () Tj
+T* (SELECTED PROJECTS) Tj
+T* (1. Semantic Candidate Matching Engine \(BGE Embeddings, FAISS, Streamlit\)) Tj
+T* (2. Dengue Disease Spread Prediction \(XGBoost, Scikit-learn, Top 15% DengAI, Scopus Chapter\)) Tj
+T* (3. PII Redaction Tool \(spaCy, Microsoft Presidio, Formatting-Preserving DOCX\)) Tj
+T* (4. AI Document Intelligence System \(EasyOCR, Groq Llama 3.3 70B, OpenCV, SQLite\)) Tj
+T* (5. AI Industrial Predictive Maintenance System \(FastAPI, SQLAlchemy, Streamlit, Plotly\)) Tj
+T* (6. Dental Caries Detection \(Ultralytics YOLOv8m, mAP@50 0.66\)) Tj
+T* () Tj
+T* (ACHIEVEMENTS) Tj
+T* (* Amazon ML Summer School 2025 \(Top 3.5% of 85,000+ applicants\)) Tj
+T* (* Qualcomm Snapdragon Multiverse Hackathon \(Top 50 of 800+ teams\)) Tj
+T* (* Accepted Scopus-indexed Wiley-Scrivener book chapter on Dengue Prediction) Tj
+T* (* LeetCode: 750+ solved, 350+ day streak | Codeforces: 300+ solved, 1229 max rating \(Pupil\)) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000002017 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2087
+%%EOF

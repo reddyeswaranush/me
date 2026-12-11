@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #08090c;
+  --bg-surface: #0f1117;
+  --bg-surface-elevated: #151924;
+  --bg-glass: rgba(8, 9, 12, 0.78);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(212, 175, 55, 0.35);
+  --text-primary: #f4f4f6;
+  --text-secondary: #a1a8b8;
+  --text-muted: #768096;
+  --accent-gold: #d4af37;
+  --accent-gold-soft: rgba(212, 175, 55, 0.12);
+  --accent-cyan: #38bdf8;
+  --accent-cyan-soft: rgba(56, 189, 248, 0.12);
+  --accent-emerald: #34d399;
+  --accent-emerald-soft: rgba(52, 211, 153, 0.12);
+  --grid-line: rgba(255, 255, 255, 0.035);
+}
+
+html.light {
+  --bg-canvas: #faf8f4;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f3efe7;
+  --bg-glass: rgba(250, 248, 244, 0.84);
+  --border-subtle: rgba(17, 19, 24, 0.09);
+  --border-strong: rgba(154, 114, 34, 0.4);
+  --text-primary: #111318;
+  --text-secondary: #434b5c;
+  --text-muted: #5e6778;
+  --accent-gold: #9a7222;
+  --accent-gold-soft: rgba(154, 114, 34, 0.1);
+  --accent-cyan: #0369a1;
+  --accent-cyan-soft: rgba(3, 105, 161, 0.09);
+  --accent-emerald: #047857;
+  --accent-emerald-soft: rgba(4, 120, 87, 0.09);
+  --grid-line: rgba(17, 19, 24, 0.045);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.font-display {
+  font-family: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.bento-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.22s ease, transform 0.22s ease, background-color 0.22s ease;
+}
+
+.bento-card:hover {
+  border-color: var(--border-strong);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
