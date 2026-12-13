@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, Copy, Github, Linkedin, Mail, Send, ShieldCheck, Terminal } from "lucide-react";
+import { Check, Copy, Github, Linkedin, Mail, Send, Terminal } from "lucide-react";
 import { SITE_CONFIG } from "@/data/portfolio";
 
 export function ContactSection() {
@@ -29,7 +29,7 @@ export function ContactSection() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      // Clipboard may be restricted in some environments; revealed address remains visible
+      // Keep revealed
     }
   };
 
@@ -65,272 +65,213 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-20">
+    <section id="contact" className="py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid gap-8 lg:grid-cols-12">
-          {/* Left: Info & protected contact links */}
-          <div className="lg:col-span-5">
-            <p
-              className="font-mono-tech text-xs uppercase tracking-widest"
-              style={{ color: "var(--accent-gold)" }}
-            >
+          {/* Section Heading Tag */}
+          <div className="lg:col-span-3">
+            <span className="font-mono-tech text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
               06 // CONNECT
-            </p>
-            <h2
-              className="mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl"
-              style={{ color: "var(--text-primary)" }}
-            >
-              Let&apos;s Build Something Impactful
+            </span>
+            <h2 className="mt-2 font-display text-3xl font-black uppercase tracking-tight text-[var(--ink)] sm:text-4xl">
+              Contact
             </h2>
-            <p
-              className="mt-3 text-base leading-relaxed"
-              style={{ color: "var(--text-secondary)" }}
-            >
-              Open to discussions around AI/ML engineering, data systems, open-source collaboration,
-              and technical conversations.
-            </p>
+          </div>
 
-            {/* Spam-protected email action */}
-            <div className="bento-card mt-6 rounded-2xl p-5">
-              <div className="flex items-center gap-2">
-                <ShieldCheck
-                  className="h-4 w-4"
-                  style={{ color: "var(--accent-emerald)" }}
-                  aria-hidden="true"
-                />
-                <span
-                  className="font-mono-tech text-xs uppercase tracking-wider"
-                  style={{ color: "var(--accent-emerald)" }}
-                >
-                  Spam-Protected Direct Contact
-                </span>
-              </div>
-              <p className="mt-2 text-xs leading-relaxed" style={{ color: "var(--text-muted)" }}>
-                Raw email and phone numbers are withheld from static HTML to prevent scraping.
-              </p>
+          <div className="lg:col-span-9">
+            {/* Big Contact Banner */}
+            <div className="retro-card p-6 sm:p-10">
+              <span className="font-mono-tech text-xs font-bold uppercase text-[var(--accent)]">
+                Direct Inquiries &amp; Opportunities
+              </span>
 
-              <div className="mt-4 flex flex-wrap items-center gap-2.5">
+              <div className="mt-4">
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors"
-                  style={{
-                    borderColor: "var(--border-strong)",
-                    backgroundColor: "var(--accent-gold-soft)",
-                    color: "var(--accent-gold)",
-                  }}
+                  className="group flex flex-wrap items-baseline gap-3 text-left font-display text-2xl font-black uppercase tracking-tight text-[var(--ink)] transition-colors hover:text-[var(--accent)] sm:text-4xl lg:text-5xl"
                 >
-                  {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                  <span>
-                    {copied
-                      ? "Copied to Clipboard"
-                      : emailRevealed
-                        ? "Copy Email"
-                        : "Reveal & Copy Email"}
+                  <span className="border-b-4 border-current">
+                    {emailRevealed ? getAssembledEmail() : "CLICK TO REVEAL & COPY EMAIL"}
+                  </span>
+                  <span className="font-mono-tech text-xs font-bold uppercase text-[var(--accent)] underline group-hover:no-underline">
+                    {copied ? "✓ Copied to clipboard!" : emailRevealed ? "(Click again to copy)" : "(Spam-Protected)"}
                   </span>
                 </button>
+              </div>
 
-                {emailRevealed && (
-                  <>
-                    <code
-                      className="rounded-lg border px-2.5 py-1.5 font-mono-tech text-xs"
-                      style={{
-                        borderColor: "var(--border-subtle)",
-                        backgroundColor: "var(--bg-surface-elevated)",
-                        color: "var(--text-primary)",
-                      }}
-                    >
-                      {getAssembledEmail()}
-                    </code>
-                    <a
-                      href={`mailto:${getAssembledEmail()}`}
-                      className="inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-medium"
-                      style={{
-                        borderColor: "var(--border-subtle)",
-                        color: "var(--text-primary)",
-                      }}
-                    >
-                      <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Open Mail App</span>
-                    </a>
-                  </>
-                )}
+              {emailRevealed && (
+                <div className="mt-4 flex items-center gap-3">
+                  <a
+                    href={`mailto:${getAssembledEmail()}`}
+                    className="inline-flex items-center gap-2 rounded border-2 px-4 py-2 font-mono-tech text-xs font-bold uppercase transition-all hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-white"
+                    style={{ borderColor: "var(--border)", color: "var(--ink)" }}
+                  >
+                    <Mail className="h-4 w-4" />
+                    <span>Open Mail Client ↗</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="inline-flex items-center gap-2 rounded border-2 px-4 py-2 font-mono-tech text-xs font-bold uppercase transition-all hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-white"
+                    style={{ borderColor: "var(--border)", color: "var(--ink)" }}
+                  >
+                    {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                    <span>{copied ? "Copied" : "Copy"}</span>
+                  </button>
+                </div>
+              )}
+
+              {/* Social Quick Buttons */}
+              <div className="mt-8 flex flex-wrap gap-2 pt-6 border-t-2" style={{ borderColor: "var(--border)" }}>
+                <a
+                  href={SITE_CONFIG.socials.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded border-2 px-4 py-2 font-mono-tech text-xs font-bold uppercase transition-all hover:translate-y-[-2px] hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-white"
+                  style={{ borderColor: "var(--border)", color: "var(--ink)" }}
+                >
+                  <Github className="h-4 w-4" />
+                  <span>GitHub ↗</span>
+                </a>
+                <a
+                  href={SITE_CONFIG.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded border-2 px-4 py-2 font-mono-tech text-xs font-bold uppercase transition-all hover:translate-y-[-2px] hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-white"
+                  style={{ borderColor: "var(--border)", color: "var(--ink)" }}
+                >
+                  <Linkedin className="h-4 w-4" />
+                  <span>LinkedIn ↗</span>
+                </a>
+                <a
+                  href={SITE_CONFIG.socials.leetcode}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded border-2 px-4 py-2 font-mono-tech text-xs font-bold uppercase transition-all hover:translate-y-[-2px] hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-white"
+                  style={{ borderColor: "var(--border)", color: "var(--ink)" }}
+                >
+                  <Terminal className="h-4 w-4" />
+                  <span>LeetCode ↗</span>
+                </a>
+                <a
+                  href={SITE_CONFIG.socials.codeforces}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded border-2 px-4 py-2 font-mono-tech text-xs font-bold uppercase transition-all hover:translate-y-[-2px] hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-white"
+                  style={{ borderColor: "var(--border)", color: "var(--ink)" }}
+                >
+                  <Terminal className="h-4 w-4" />
+                  <span>Codeforces ↗</span>
+                </a>
               </div>
             </div>
 
-            <div className="mt-6 grid grid-cols-2 gap-3">
-              <a
-                href={SITE_CONFIG.socials.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bento-card flex items-center gap-2.5 rounded-xl p-3.5 text-sm font-medium"
-                style={{ color: "var(--text-primary)" }}
-              >
-                <Github className="h-4 w-4" style={{ color: "var(--accent-gold)" }} aria-hidden="true" />
-                <span>GitHub</span>
-              </a>
-              <a
-                href={SITE_CONFIG.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bento-card flex items-center gap-2.5 rounded-xl p-3.5 text-sm font-medium"
-                style={{ color: "var(--text-primary)" }}
-              >
-                <Linkedin className="h-4 w-4" style={{ color: "var(--accent-cyan)" }} aria-hidden="true" />
-                <span>LinkedIn</span>
-              </a>
-              <a
-                href={SITE_CONFIG.socials.leetcode}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bento-card flex items-center gap-2.5 rounded-xl p-3.5 text-sm font-medium"
-                style={{ color: "var(--text-primary)" }}
-              >
-                <Terminal className="h-4 w-4" style={{ color: "var(--accent-gold)" }} aria-hidden="true" />
-                <span>LeetCode</span>
-              </a>
-              <a
-                href={SITE_CONFIG.socials.codeforces}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bento-card flex items-center gap-2.5 rounded-xl p-3.5 text-sm font-medium"
-                style={{ color: "var(--text-primary)" }}
-              >
-                <Terminal className="h-4 w-4" style={{ color: "var(--accent-emerald)" }} aria-hidden="true" />
-                <span>Codeforces</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Right: Formspree Contact Form */}
-          <div className="bento-card rounded-2xl p-6 lg:col-span-7">
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b pb-3" style={{ borderColor: "var(--border-subtle)" }}>
-              <span
-                className="font-mono-tech text-xs uppercase tracking-wider"
-                style={{ color: "var(--accent-gold)" }}
-              >
-                MSG // SECURE CONTACT FORM
+            {/* Optional Fast Message Form */}
+            <div className="retro-card mt-8 p-6 sm:p-8">
+              <span className="font-mono-tech text-xs font-bold uppercase text-[var(--accent)]">
+                Or Send a Direct Note
               </span>
-              <span
-                className="font-mono-tech text-[11px]"
-                style={{ color: "var(--text-muted)" }}
-              >
-                Direct inquiry
-              </span>
+
+              <form onSubmit={handleSubmit} className="mt-4 space-y-4">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="contact-name"
+                      className="block font-mono-tech text-xs font-bold uppercase text-[var(--ink)]"
+                    >
+                      Name
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Jane Doe"
+                      className="mt-1 w-full rounded border-2 px-3 py-2 text-sm font-medium"
+                      style={{
+                        borderColor: "var(--border)",
+                        backgroundColor: "var(--paper)",
+                        color: "var(--ink)",
+                      }}
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="block font-mono-tech text-xs font-bold uppercase text-[var(--ink)]"
+                    >
+                      Email
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@company.com"
+                      className="mt-1 w-full rounded border-2 px-3 py-2 text-sm font-medium"
+                      style={{
+                        borderColor: "var(--border)",
+                        backgroundColor: "var(--paper)",
+                        color: "var(--ink)",
+                      }}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-message"
+                    className="block font-mono-tech text-xs font-bold uppercase text-[var(--ink)]"
+                  >
+                    Message
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    rows={4}
+                    required
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder="Tell me about your team, idea, or project..."
+                    className="mt-1 w-full rounded border-2 px-3 py-2 text-sm font-medium"
+                    style={{
+                      borderColor: "var(--border)",
+                      backgroundColor: "var(--paper)",
+                      color: "var(--ink)",
+                    }}
+                  />
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                  <button
+                    type="submit"
+                    disabled={status === "submitting"}
+                    className="inline-flex items-center gap-2 rounded border-2 px-5 py-2.5 font-mono-tech text-xs font-bold uppercase text-white transition-all hover:translate-y-[-2px] disabled:opacity-50"
+                    style={{
+                      backgroundColor: "var(--accent)",
+                      borderColor: "var(--accent)",
+                      boxShadow: "3px 3px 0px var(--ink)",
+                    }}
+                  >
+                    <Send className="h-4 w-4" />
+                    <span>{status === "submitting" ? "Sending..." : "Submit Message"}</span>
+                  </button>
+
+                  {status === "success" && (
+                    <p className="font-mono-tech text-xs font-bold text-emerald-500">
+                      Message sent successfully!
+                    </p>
+                  )}
+                  {status === "unconfigured" && (
+                    <p className="font-mono-tech text-xs text-[var(--accent)]">
+                      Formspree endpoint unconfigured. Please use the direct email link above!
+                    </p>
+                  )}
+                </div>
+              </form>
             </div>
-
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label
-                  htmlFor="contact-name"
-                  className="block font-mono-tech text-xs uppercase tracking-wider"
-                  style={{ color: "var(--text-secondary)" }}
-                >
-                  Your Name
-                </label>
-                <input
-                  id="contact-name"
-                  name="name"
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Jane Doe"
-                  className="mt-1.5 w-full rounded-xl border px-3.5 py-2.5 text-sm"
-                  style={{
-                    borderColor: "var(--border-subtle)",
-                    backgroundColor: "var(--bg-surface-elevated)",
-                    color: "var(--text-primary)",
-                  }}
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="contact-email"
-                  className="block font-mono-tech text-xs uppercase tracking-wider"
-                  style={{ color: "var(--text-secondary)" }}
-                >
-                  Email Address
-                </label>
-                <input
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@company.com"
-                  className="mt-1.5 w-full rounded-xl border px-3.5 py-2.5 text-sm"
-                  style={{
-                    borderColor: "var(--border-subtle)",
-                    backgroundColor: "var(--bg-surface-elevated)",
-                    color: "var(--text-primary)",
-                  }}
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="contact-message"
-                  className="block font-mono-tech text-xs uppercase tracking-wider"
-                  style={{ color: "var(--text-secondary)" }}
-                >
-                  Message
-                </label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  rows={4}
-                  required
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Share details about your project, opportunity, or question..."
-                  className="mt-1.5 w-full rounded-xl border px-3.5 py-2.5 text-sm"
-                  style={{
-                    borderColor: "var(--border-subtle)",
-                    backgroundColor: "var(--bg-surface-elevated)",
-                    color: "var(--text-primary)",
-                  }}
-                />
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <button
-                  type="submit"
-                  disabled={status === "submitting"}
-                  className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-transform hover:-translate-y-0.5 disabled:opacity-60"
-                  style={{
-                    backgroundColor: "var(--accent-gold)",
-                    color: "#08090c",
-                  }}
-                >
-                  <Send className="h-4 w-4" aria-hidden="true" />
-                  <span>{status === "submitting" ? "Sending..." : "Send Message"}</span>
-                </button>
-
-                {status === "success" && (
-                  <p className="text-xs font-medium" style={{ color: "var(--accent-emerald)" }}>
-                    Message sent successfully. Thank you for reaching out!
-                  </p>
-                )}
-
-                {status === "unconfigured" && (
-                  <p className="text-xs leading-relaxed" style={{ color: "var(--accent-gold)" }}>
-                    Formspree endpoint not yet set. Add{" "}
-                    <code className="font-mono-tech">NEXT_PUBLIC_FORMSPREE_ENDPOINT</code> in{" "}
-                    <code className="font-mono-tech">.env.local</code> (or use Reveal &amp; Copy
-                    Email).
-                  </p>
-                )}
-
-                {status === "error" && (
-                  <p className="text-xs font-medium text-red-400">
-                    Unable to send right now. Please try the direct email option on the left.
-                  </p>
-                )}
-              </div>
-            </form>
           </div>
         </div>
       </div>

@@ -1,335 +1,260 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
-import {
-  ArrowDownRight,
-  Download,
-  Github,
-  Linkedin,
-  Mail,
-  Terminal,
-} from "lucide-react";
+import React, { useEffect, useRef } from "react";
+import { ArrowDownRight, Download, Github, Linkedin, Mail, Terminal } from "lucide-react";
 import { SITE_CONFIG } from "@/data/portfolio";
-import { MonogramBadge } from "./MonogramBadge";
 
 interface HeroProps {
   onOpenResume: () => void;
 }
 
 export function Hero({ onOpenResume }: HeroProps) {
+  const h1Ref = useRef<HTMLHeadingElement>(null);
+  const stackRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const h1 = h1Ref.current;
+    const stack = stackRef.current;
+
+    // Helper for 3D extrusion text shadow
+    const updateExtrusion = (dx: number, dy: number) => {
+      if (!h1) return;
+      const steps = 12;
+      const shadows: string[] = [];
+      for (let i = 1; i <= steps; i++) {
+        const x = (dx * i * 0.9).toFixed(1);
+        const y = (dy * i * 0.9).toFixed(1);
+        // Terracotta gradient down to deeper rust
+        shadows.push(`${x}px ${y}px 0px var(--accent)`);
+      }
+      h1.style.textShadow = shadows.join(", ");
+    };
+
+    updateExtrusion(0.85, 0.85);
+
+    if (reduceMotion) return;
+
+    let rafId: number;
+    const handlePointerMove = (e: MouseEvent) => {
+      const mx = e.clientX / window.innerWidth - 0.5;
+      const my = e.clientY / window.innerHeight - 0.5;
+
+      if (stack) {
+        stack.style.setProperty("--rx", `${mx * 22}deg`);
+        stack.style.setProperty("--ry", `${-my * 14}deg`);
+      }
+      updateExtrusion(0.85 - mx * 1.2, 0.85 - my * 1.2);
+    };
+
+    const handleScroll = () => {
+      if (!stack) return;
+      const scrollProgress = window.scrollY / Math.max(document.body.scrollHeight - window.innerHeight, 1);
+      const spread = Math.min(scrollProgress * 280, 80);
+      stack.style.setProperty("--sp", `${spread}`);
+    };
+
+    // Gentle ambient spin for 3D scene
+    const start = performance.now();
+    const tick = (now: number) => {
+      if (stack) {
+        const spin = Math.sin((now - start) / 2600) * 14;
+        stack.style.setProperty("--spin", `${spin}deg`);
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("scroll", handleScroll);
+      cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  const layers = [
+    { title: "00 / Ingestion", dots: [[20, 25], [70, 30], [45, 65]] },
+    { title: "01 / Vector Embeddings", dots: [[30, 40], [60, 20], [80, 60], [25, 75]] },
+    { title: "02 / 11-Signal Ranking", dots: [[15, 30], [50, 45], [75, 70], [40, 80], [85, 25]] },
+    { title: "03 / Deployed Inference", dots: [[35, 35], [65, 55], [50, 80]] },
+  ];
+
   return (
-    <section className="relative overflow-hidden border-b py-16 sm:py-24" style={{ borderColor: "var(--border-subtle)" }}>
-      {/* Subtle radial aura */}
-      <div
-        className="pointer-events-none absolute -top-24 left-1/2 h-96 w-[46rem] -translate-x-1/2 rounded-full blur-3xl"
-        style={{
-          background:
-            "radial-gradient(circle, var(--accent-gold-soft) 0%, var(--accent-cyan-soft) 45%, transparent 72%)",
-        }}
-        aria-hidden="true"
-      />
+    <section className="relative overflow-hidden border-b-2 py-12 sm:py-20" style={{ borderColor: "var(--border)" }}>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Column: Bold Editorial Typography + Bio */}
+          <div className="lg:col-span-7">
+            {/* Status Pill */}
+            <div
+              className="inline-flex items-center gap-2 rounded-md border-2 px-3 py-1 font-mono-tech text-xs font-semibold uppercase tracking-wider"
+              style={{
+                borderColor: "var(--border)",
+                backgroundColor: "var(--paper-elevated)",
+                color: "var(--ink)",
+              }}
+            >
+              <span
+                className="h-2 w-2 rounded-full"
+                style={{ backgroundColor: "var(--accent)" }}
+                aria-hidden="true"
+              />
+              <span>
+                {SITE_CONFIG.upcomingRole.title} @ {SITE_CONFIG.upcomingRole.company} · {SITE_CONFIG.upcomingRole.startDate}
+              </span>
+            </div>
 
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Left: Core identity & messaging */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="lg:col-span-7"
-          >
-            <div className="mb-6 flex flex-col gap-4">
-              {/* Integrated Crest + Name Lockup */}
-              <div className="flex items-center gap-3.5">
-                <MonogramBadge size="lg" />
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span
-                      className="font-display text-lg font-semibold tracking-tight sm:text-xl"
-                      style={{ color: "var(--text-primary)" }}
-                    >
-                      {SITE_CONFIG.name}
-                    </span>
-                    <span
-                      className="rounded-md px-2 py-0.5 font-mono-tech text-[11px]"
-                      style={{
-                        backgroundColor: "var(--bg-surface-elevated)",
-                        color: "var(--text-secondary)",
-                        border: "1px solid var(--border-subtle)",
-                      }}
-                    >
-                      ML • DE • SDE
-                    </span>
-                  </div>
-                  <p
-                    className="mt-0.5 font-mono-tech text-xs tracking-wide"
-                    style={{ color: "var(--text-muted)" }}
-                  >
-                    {SITE_CONFIG.college} • {SITE_CONFIG.degree} ({SITE_CONFIG.cgpa} CGPA)
-                  </p>
-                </div>
+            {/* Huge 3D Extruded Heading */}
+            <h1
+              ref={h1Ref}
+              className="mt-6 font-display text-5xl font-black uppercase tracking-tight text-[var(--ink)] transition-all sm:text-7xl lg:text-8xl"
+              style={{ lineHeight: 0.92 }}
+            >
+              <span className="block">Reddy</span>
+              <span className="block">Eswar Anush</span>
+            </h1>
+
+            {/* Editorial Lede with Bold Highlights */}
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--ink)] sm:text-xl">
+              Computer Science undergraduate at <strong className="font-semibold underline decoration-[var(--accent)] decoration-2 underline-offset-4">{SITE_CONFIG.college}</strong> and competitive programmer, engineering reliable{" "}
+              <span className="font-bold text-[var(--accent)]">practical AI/ML systems</span>,{" "}
+              <span className="font-bold text-[var(--accent)]">data pipelines</span>, and high-performance software.
+            </p>
+
+            {/* Facts Table with crisp dividers */}
+            <div className="mt-8 max-w-xl border-y-2 font-mono-tech text-xs sm:text-sm" style={{ borderColor: "var(--border)" }}>
+              <div className="flex items-center justify-between py-2.5">
+                <span className="font-bold uppercase text-[var(--ink)]">NIT Agartala</span>
+                <span className="text-[var(--soft)]">{SITE_CONFIG.degree} (CGPA {SITE_CONFIG.cgpa})</span>
               </div>
-
-              <div
-                className="inline-flex w-fit items-center gap-2 rounded-xl border px-3 py-1.5 font-mono-tech text-xs sm:rounded-full sm:py-1"
-                style={{
-                  borderColor: "var(--border-strong)",
-                  backgroundColor: "var(--accent-gold-soft)",
-                  color: "var(--accent-gold)",
-                }}
-              >
-                <span
-                  className="h-2 w-2 shrink-0 rounded-full"
-                  style={{ backgroundColor: "var(--accent-emerald)" }}
-                  aria-hidden="true"
-                />
-                <span>
-                  {SITE_CONFIG.upcomingRole.title} @ {SITE_CONFIG.upcomingRole.company} •{" "}
-                  {SITE_CONFIG.upcomingRole.startDate}
-                </span>
+              <div className="flex items-center justify-between border-t py-2.5" style={{ borderColor: "var(--border)" }}>
+                <span className="font-bold uppercase text-[var(--ink)]">Experience</span>
+                <span className="text-[var(--soft)]">Sigmoid Analytics · FluentGrid · SWoC (#29)</span>
+              </div>
+              <div className="flex items-center justify-between border-t py-2.5" style={{ borderColor: "var(--border)" }}>
+                <span className="font-bold uppercase text-[var(--ink)]">Competitive Coding</span>
+                <span className="text-[var(--soft)]">LeetCode 750+ (350+ streak) · Codeforces 1229</span>
               </div>
             </div>
 
-            <h1
-              className="font-display text-3xl font-bold tracking-tight sm:text-5xl sm:leading-[1.1]"
-              style={{ color: "var(--text-primary)" }}
-            >
-              {SITE_CONFIG.heroHeadline}
-            </h1>
-
-            <p
-              className="mt-5 max-w-2xl text-base leading-relaxed sm:text-lg"
-              style={{ color: "var(--text-secondary)" }}
-            >
-              {SITE_CONFIG.heroSummary}
-            </p>
-
-            {/* Primary CTAs */}
+            {/* Primary Action Buttons */}
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-transform hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 rounded border-2 px-5 py-3 text-sm font-bold uppercase tracking-wider transition-all hover:translate-y-[-2px]"
                 style={{
-                  backgroundColor: "var(--accent-gold)",
-                  color: "#08090c",
+                  backgroundColor: "var(--ink)",
+                  color: "var(--paper)",
+                  borderColor: "var(--ink)",
+                  boxShadow: "var(--card-shadow)",
                 }}
               >
-                <span>View My Work</span>
+                <span>View Projects</span>
                 <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
               </a>
 
               <button
                 type="button"
                 onClick={onOpenResume}
-                className="inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold transition-colors"
+                className="inline-flex items-center gap-2 rounded border-2 px-5 py-3 text-sm font-bold uppercase tracking-wider transition-all hover:translate-y-[-2px] hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-white"
                 style={{
-                  borderColor: "var(--border-subtle)",
-                  backgroundColor: "var(--bg-surface)",
-                  color: "var(--text-primary)",
+                  borderColor: "var(--border)",
+                  backgroundColor: "var(--paper-elevated)",
+                  color: "var(--ink)",
                 }}
               >
-                <Download className="h-4 w-4" style={{ color: "var(--accent-gold)" }} aria-hidden="true" />
+                <Download className="h-4 w-4" aria-hidden="true" />
                 <span>Download Resume</span>
               </button>
 
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded-xl border px-4 py-3 text-sm font-medium transition-colors"
+                className="inline-flex items-center gap-2 rounded border-2 px-4 py-3 text-sm font-bold uppercase tracking-wider transition-all hover:translate-y-[-2px] hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-white"
                 style={{
-                  borderColor: "var(--border-subtle)",
-                  color: "var(--text-secondary)",
+                  borderColor: "var(--border)",
+                  backgroundColor: "transparent",
+                  color: "var(--ink)",
                 }}
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
-                <span>Contact Me</span>
+                <span>Contact</span>
               </a>
             </div>
 
-            {/* Social quick links */}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            {/* Quick Profile Links */}
+            <div className="mt-8 flex flex-wrap items-center gap-4 font-mono-tech text-xs">
               <a
                 href={SITE_CONFIG.socials.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono-tech text-xs transition-colors hover:underline"
-                style={{ color: "var(--text-secondary)" }}
+                className="inline-flex items-center gap-1.5 font-bold hover:text-[var(--accent)] hover:underline"
               >
-                <Github className="h-4 w-4" aria-hidden="true" />
+                <Github className="h-4 w-4" />
                 <span>GitHub</span>
               </a>
               <a
                 href={SITE_CONFIG.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono-tech text-xs transition-colors hover:underline"
-                style={{ color: "var(--text-secondary)" }}
+                className="inline-flex items-center gap-1.5 font-bold hover:text-[var(--accent)] hover:underline"
               >
-                <Linkedin className="h-4 w-4" aria-hidden="true" />
+                <Linkedin className="h-4 w-4" />
                 <span>LinkedIn</span>
               </a>
               <a
                 href={SITE_CONFIG.socials.leetcode}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono-tech text-xs transition-colors hover:underline"
-                style={{ color: "var(--text-secondary)" }}
+                className="inline-flex items-center gap-1.5 font-bold hover:text-[var(--accent)] hover:underline"
               >
-                <Terminal className="h-4 w-4" aria-hidden="true" />
+                <Terminal className="h-4 w-4" />
                 <span>LeetCode (750+)</span>
               </a>
               <a
                 href={SITE_CONFIG.socials.codeforces}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono-tech text-xs transition-colors hover:underline"
-                style={{ color: "var(--text-secondary)" }}
+                className="inline-flex items-center gap-1.5 font-bold hover:text-[var(--accent)] hover:underline"
               >
-                <Terminal className="h-4 w-4" aria-hidden="true" />
+                <Terminal className="h-4 w-4" />
                 <span>Codeforces (1229)</span>
               </a>
             </div>
-          </motion.div>
+          </div>
 
-          {/* Right: Engineering Telemetry Bento Card */}
-          <motion.aside
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.08 }}
-            aria-label="Engineering profile snapshot"
-            className="bento-card relative rounded-2xl p-6 lg:col-span-5"
-          >
-            <div className="mb-4 flex items-center justify-between border-b pb-3" style={{ borderColor: "var(--border-subtle)" }}>
-              <span
-                className="font-mono-tech text-xs uppercase tracking-widest"
-                style={{ color: "var(--accent-gold)" }}
-              >
-                SYS.PROFILE // OVERVIEW
-              </span>
-              <span
-                className="rounded-md px-2 py-0.5 font-mono-tech text-[11px]"
-                style={{
-                  backgroundColor: "var(--accent-cyan-soft)",
-                  color: "var(--accent-cyan)",
-                }}
-              >
-                CLASS OF 2027
-              </span>
-            </div>
-
-            <div className="space-y-4">
-              <div
-                className="rounded-xl border p-3.5"
-                style={{
-                  borderColor: "var(--border-subtle)",
-                  backgroundColor: "var(--bg-surface-elevated)",
-                }}
-              >
-                <p
-                  className="font-mono-tech text-[11px] uppercase tracking-wider"
-                  style={{ color: "var(--text-muted)" }}
-                >
-                  01 • Problem Solving & Algorithms
-                </p>
-                <p
-                  className="mt-1 text-sm font-medium"
-                  style={{ color: "var(--text-primary)" }}
-                >
-                  750+ LeetCode (350+ day streak) • 300+ Codeforces (1229 Pupil)
-                </p>
-              </div>
-
-              <div
-                className="rounded-xl border p-3.5"
-                style={{
-                  borderColor: "var(--border-subtle)",
-                  backgroundColor: "var(--bg-surface-elevated)",
-                }}
-              >
-                <p
-                  className="font-mono-tech text-[11px] uppercase tracking-wider"
-                  style={{ color: "var(--text-muted)" }}
-                >
-                  02 • Practical AI, ML & Data Systems
-                </p>
-                <p
-                  className="mt-1 text-sm font-medium"
-                  style={{ color: "var(--text-primary)" }}
-                >
-                  100K+ profile FAISS retrieval • DengAI Top 15% • Hybrid PII Redaction
-                </p>
-              </div>
-
-              <div
-                className="rounded-xl border p-3.5"
-                style={{
-                  borderColor: "var(--border-subtle)",
-                  backgroundColor: "var(--bg-surface-elevated)",
-                }}
-              >
-                <p
-                  className="font-mono-tech text-[11px] uppercase tracking-wider"
-                  style={{ color: "var(--text-muted)" }}
-                >
-                  03 • Recognition & Growth Trajectory
-                </p>
-                <p
-                  className="mt-1 text-sm font-medium"
-                  style={{ color: "var(--text-primary)" }}
-                >
-                  Amazon ML Summer School (Top 3.5%) • Scopus Wiley–Scrivener Chapter
-                </p>
+          {/* Right Column: Interactive 3D Neural & Data Architecture Stack */}
+          <div className="lg:col-span-5">
+            <div className="scene-3d flex items-center justify-center">
+              <div ref={stackRef} className="stack-3d">
+                {layers.map((layer, i) => (
+                  <div
+                    key={layer.title}
+                    className="sheet-layer"
+                    style={{ "--i": i } as React.CSSProperties}
+                  >
+                    {layer.dots.map(([left, top], dotIdx) => (
+                      <span
+                        key={dotIdx}
+                        className="sheet-dot"
+                        style={{
+                          left: `${left}%`,
+                          top: `${top}%`,
+                          animationDelay: `${i * 0.45 + dotIdx * 0.15}s`,
+                        }}
+                      />
+                    ))}
+                    <span className="sheet-label">{layer.title}</span>
+                  </div>
+                ))}
               </div>
             </div>
-
-            <div
-              className="mt-5 grid grid-cols-3 gap-2 border-t pt-4 text-center"
-              style={{ borderColor: "var(--border-subtle)" }}
-            >
-              <div>
-                <p
-                  className="font-display text-lg font-bold"
-                  style={{ color: "var(--accent-gold)" }}
-                >
-                  8.82
-                </p>
-                <p
-                  className="font-mono-tech text-[10px] uppercase"
-                  style={{ color: "var(--text-muted)" }}
-                >
-                  B.Tech CGPA
-                </p>
-              </div>
-              <div>
-                <p
-                  className="font-display text-lg font-bold"
-                  style={{ color: "var(--accent-cyan)" }}
-                >
-                  #29
-                </p>
-                <p
-                  className="font-mono-tech text-[10px] uppercase"
-                  style={{ color: "var(--text-muted)" }}
-                >
-                  SWoC / 4,000+
-                </p>
-              </div>
-              <div>
-                <p
-                  className="font-display text-lg font-bold"
-                  style={{ color: "var(--accent-emerald)" }}
-                >
-                  Top 50
-                </p>
-                <p
-                  className="font-mono-tech text-[10px] uppercase"
-                  style={{ color: "var(--text-muted)" }}
-                >
-                  Qualcomm / 800+
-                </p>
-              </div>
-            </div>
-          </motion.aside>
+            <p className="text-center font-mono-tech text-xs tracking-wider text-[var(--soft)]">
+              [INTERACTIVE 3D DATA &amp; NEURAL ARCHITECTURE · TILT &amp; SCROLL TO EXPLORE]
+            </p>
+          </div>
         </div>
       </div>
     </section>

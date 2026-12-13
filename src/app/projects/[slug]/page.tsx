@@ -46,35 +46,27 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <Link
             href="/#projects"
-            className="inline-flex items-center gap-2 font-mono-tech text-xs transition-colors hover:underline"
-            style={{ color: "var(--accent-gold)" }}
+            className="inline-flex items-center gap-2 font-mono-tech text-xs font-bold uppercase transition-colors hover:text-[var(--accent)]"
+            style={{ color: "var(--ink)" }}
           >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Back to All Projects</span>
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>← Back to All Projects</span>
           </Link>
 
-          <header className="mt-6 border-b pb-8" style={{ borderColor: "var(--border-subtle)" }}>
+          <header className="mt-6 border-b-2 pb-8" style={{ borderColor: "var(--border)" }}>
             <div className="flex flex-wrap items-center gap-2.5">
-              <span
-                className="font-mono-tech text-xs uppercase tracking-wider"
-                style={{ color: "var(--accent-gold)" }}
-              >
-                {project.codeId}
+              <span className="font-mono-tech text-xs font-bold uppercase text-[var(--accent)]">
+                {project.codeId} · {project.date}
               </span>
-              <span className="font-mono-tech text-xs" style={{ color: "var(--text-muted)" }}>
-                • {project.date} • {project.category}
+              <span className="rounded border px-2 py-0.5 font-mono-tech text-[10px] font-bold uppercase" style={{ borderColor: "var(--border)", color: "var(--soft)" }}>
+                {project.category}
               </span>
               <span
-                className="rounded-md px-2.5 py-0.5 font-mono-tech text-[11px] font-medium"
+                className="rounded border px-2 py-0.5 font-mono-tech text-[10px] font-bold uppercase"
                 style={{
-                  backgroundColor:
-                    project.liveDemoStatus === "Live Demo"
-                      ? "var(--accent-emerald-soft)"
-                      : "var(--accent-cyan-soft)",
-                  color:
-                    project.liveDemoStatus === "Live Demo"
-                      ? "var(--accent-emerald)"
-                      : "var(--accent-cyan)",
+                  borderColor: project.liveDemoStatus === "Live Demo" ? "var(--accent)" : "var(--border)",
+                  backgroundColor: project.liveDemoStatus === "Live Demo" ? "var(--accent)" : "transparent",
+                  color: project.liveDemoStatus === "Live Demo" ? "#ffffff" : "var(--soft)",
                 }}
               >
                 {project.liveDemoStatus}
@@ -82,16 +74,12 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             </div>
 
             <h1
-              className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl"
-              style={{ color: "var(--text-primary)" }}
+              className="mt-3 font-display text-3xl font-black uppercase tracking-tight text-[var(--ink)] sm:text-5xl"
             >
               {project.title}
             </h1>
 
-            <p
-              className="mt-4 text-base leading-relaxed sm:text-lg"
-              style={{ color: "var(--text-secondary)" }}
-            >
+            <p className="mt-4 text-base font-medium leading-relaxed text-[var(--soft)] sm:text-lg">
               {project.tagline}
             </p>
 
@@ -100,14 +88,16 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold"
+                className="inline-flex items-center gap-2 rounded border-2 px-5 py-2.5 font-mono-tech text-xs font-bold uppercase transition-all hover:translate-y-[-2px]"
                 style={{
-                  backgroundColor: "var(--accent-gold)",
-                  color: "#08090c",
+                  backgroundColor: "var(--ink)",
+                  color: "var(--paper)",
+                  borderColor: "var(--ink)",
+                  boxShadow: "3px 3px 0px var(--accent)",
                 }}
               >
-                <Code2 className="h-4 w-4" aria-hidden="true" />
-                <span>View Source Code</span>
+                <Code2 className="h-4 w-4" />
+                <span>View Source Code ↗</span>
               </a>
 
               {project.liveDemoUrl && (
@@ -115,76 +105,59 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                   href={project.liveDemoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold"
+                  className="inline-flex items-center gap-2 rounded border-2 px-5 py-2.5 font-mono-tech text-xs font-bold uppercase text-white transition-all hover:translate-y-[-2px]"
                   style={{
-                    borderColor: "var(--border-strong)",
-                    color: "var(--accent-emerald)",
+                    backgroundColor: "var(--accent)",
+                    borderColor: "var(--accent)",
+                    boxShadow: "3px 3px 0px var(--ink)",
                   }}
                 >
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                  <span>Open Live Demo</span>
+                  <ExternalLink className="h-4 w-4" />
+                  <span>Open Live Demo ↗</span>
                 </a>
               )}
             </div>
           </header>
 
           <div className="mt-8 space-y-6">
-            <section className="bento-card rounded-2xl p-6">
-              <h2
-                className="font-mono-tech text-xs uppercase tracking-wider"
-                style={{ color: "var(--accent-gold)" }}
-              >
+            <section className="retro-card p-6">
+              <h2 className="font-mono-tech text-xs font-bold uppercase text-[var(--accent)]">
                 01 // Problem &amp; Why It Matters
               </h2>
-              <p
-                className="mt-3 text-base leading-relaxed"
-                style={{ color: "var(--text-secondary)" }}
-              >
+              <p className="mt-2 text-base leading-relaxed text-[var(--ink)]">
                 {project.problem}
               </p>
             </section>
 
-            <section className="bento-card rounded-2xl p-6">
-              <h2
-                className="font-mono-tech text-xs uppercase tracking-wider"
-                style={{ color: "var(--accent-cyan)" }}
-              >
+            <section className="retro-card p-6">
+              <h2 className="font-mono-tech text-xs font-bold uppercase text-[var(--accent)]">
                 02 // Engineering Solution
               </h2>
-              <p
-                className="mt-3 text-base leading-relaxed"
-                style={{ color: "var(--text-secondary)" }}
-              >
+              <p className="mt-2 text-base leading-relaxed text-[var(--ink)]">
                 {project.solution}
               </p>
             </section>
 
-            <section className="bento-card rounded-2xl p-6">
+            <section className="retro-card p-6">
               <div className="flex items-center gap-2">
-                <Layers className="h-4 w-4" style={{ color: "var(--accent-gold)" }} aria-hidden="true" />
-                <h2
-                  className="font-mono-tech text-xs uppercase tracking-wider"
-                  style={{ color: "var(--accent-gold)" }}
-                >
+                <Layers className="h-4 w-4 text-[var(--accent)]" />
+                <h2 className="font-mono-tech text-xs font-bold uppercase text-[var(--accent)]">
                   03 // System Architecture Flow
                 </h2>
               </div>
 
-              <ol className="mt-4 space-y-2.5">
+              <ol className="mt-4 space-y-2">
                 {project.architectureSteps.map((step, index) => (
                   <li
                     key={step}
-                    className="flex items-center gap-3 rounded-xl border px-4 py-3 text-sm"
+                    className="flex items-center gap-3 rounded border px-4 py-3 font-mono-tech text-xs font-semibold"
                     style={{
-                      borderColor: "var(--border-subtle)",
-                      backgroundColor: "var(--bg-surface-elevated)",
-                      color: "var(--text-primary)",
+                      borderColor: "var(--border)",
+                      backgroundColor: "var(--paper)",
+                      color: "var(--ink)",
                     }}
                   >
-                    <span
-                      className="font-mono-tech text-xs font-semibold"
-                      style={{ color: "var(--accent-cyan)" }}
-                    >
+                    <span className="font-black text-[var(--accent)]">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span>{step}</span>
@@ -193,36 +166,29 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               </ol>
             </section>
 
-            <section className="bento-card rounded-2xl p-6">
-              <h2
-                className="font-mono-tech text-xs uppercase tracking-wider"
-                style={{ color: "var(--accent-emerald)" }}
-              >
+            <section className="retro-card p-6">
+              <h2 className="font-mono-tech text-xs font-bold uppercase text-[var(--accent)]">
                 04 // Verified Outcomes &amp; Stack
               </h2>
 
-              <ul
-                className="mt-3 space-y-2 text-sm leading-relaxed"
-                style={{ color: "var(--text-secondary)" }}
-              >
+              <ul className="mt-3 space-y-2 text-sm text-[var(--ink)]">
                 {project.outcomes.map((outcome) => (
                   <li key={outcome} className="flex gap-2">
-                    <span style={{ color: "var(--accent-emerald)" }} aria-hidden="true">
-                      ›
-                    </span>
+                    <span className="font-bold text-[var(--accent)]">›</span>
                     <span>{outcome}</span>
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-5 flex flex-wrap gap-2 border-t pt-4" style={{ borderColor: "var(--border-subtle)" }}>
+              <div className="mt-6 flex flex-wrap gap-2 border-t pt-4" style={{ borderColor: "var(--border)" }}>
                 {project.techStack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-lg border px-2.5 py-1 font-mono-tech text-xs"
+                    className="rounded border px-2.5 py-1 font-mono-tech text-xs font-bold"
                     style={{
-                      borderColor: "var(--border-subtle)",
-                      color: "var(--text-secondary)",
+                      borderColor: "var(--border)",
+                      backgroundColor: "var(--paper)",
+                      color: "var(--ink)",
                     }}
                   >
                     {tech}

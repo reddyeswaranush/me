@@ -1,122 +1,104 @@
 "use client";
 
 import React from "react";
-import { ArrowUpRight, Award, Github } from "lucide-react";
-import { ACHIEVEMENTS, SITE_CONFIG } from "@/data/portfolio";
+import { ArrowUpRight } from "lucide-react";
+import { ACHIEVEMENTS } from "@/data/portfolio";
 
 export function ProofBento() {
   return (
     <section
       id="proof"
-      className="border-b py-16 sm:py-20"
-      style={{ borderColor: "var(--border-subtle)" }}
+      className="border-b-2 py-16 sm:py-20"
+      style={{ borderColor: "var(--border)" }}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-2xl">
-            <p
-              className="font-mono-tech text-xs uppercase tracking-widest"
-              style={{ color: "var(--accent-gold)" }}
-            >
-              04 // VERIFIED BENCHMARKS & COMPETITIVE PROGRAMMING
-            </p>
-            <h2
-              className="mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl"
-              style={{ color: "var(--text-primary)" }}
-            >
-              Measurable Rigor & Recognition
+        <div className="grid gap-8 lg:grid-cols-12">
+          {/* Section Heading Tag */}
+          <div className="lg:col-span-3">
+            <span className="font-mono-tech text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
+              04 // RATINGS &amp; BENCHMARKS
+            </span>
+            <h2 className="mt-2 font-display text-3xl font-black uppercase tracking-tight text-[var(--ink)] sm:text-4xl">
+              Coding
             </h2>
-            <p className="mt-3 text-base" style={{ color: "var(--text-secondary)" }}>
-              Algorithmic consistency, national ML selections, hackathon rankings, and peer-reviewed
-              research.
+            <p className="mt-2 text-sm text-[var(--soft)]">
+              Contest ratings, national hackathons, and research publications.
             </p>
           </div>
 
-          <a
-            href={SITE_CONFIG.socials.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex w-fit items-center gap-2 rounded-xl border px-4 py-2.5 font-mono-tech text-xs font-medium transition-colors"
-            style={{
-              borderColor: "var(--border-subtle)",
-              backgroundColor: "var(--bg-surface)",
-              color: "var(--text-primary)",
-            }}
-          >
-            <Github className="h-4 w-4" style={{ color: "var(--accent-gold)" }} aria-hidden="true" />
-            <span>32 Public Repositories on GitHub</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-        </div>
+          {/* Cards Grid */}
+          <div className="lg:col-span-9">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {ACHIEVEMENTS.map((item) => {
+                const CardWrapper = item.url ? "a" : "div";
+                const linkProps = item.url
+                  ? { href: item.url, target: "_blank", rel: "noopener noreferrer" }
+                  : {};
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {ACHIEVEMENTS.map((item) => {
-            const accentColor =
-              item.accent === "gold"
-                ? "var(--accent-gold)"
-                : item.accent === "cyan"
-                  ? "var(--accent-cyan)"
-                  : "var(--accent-emerald)";
+                return (
+                  <CardWrapper
+                    key={item.id}
+                    {...linkProps}
+                    className="retro-card group flex min-h-[13rem] flex-col justify-between p-5 text-inherit no-underline transition-all hover:bg-[var(--accent)] hover:text-white"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono-tech text-[11px] font-bold uppercase text-[var(--soft)] group-hover:text-white">
+                          {item.codeId}
+                        </span>
+                        {item.url && <ArrowUpRight className="h-4 w-4" />}
+                      </div>
 
-            return (
-              <article
-                key={item.id}
-                className="bento-card flex flex-col justify-between rounded-2xl p-6"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className="font-mono-tech text-[11px] uppercase tracking-wider"
-                      style={{ color: "var(--text-muted)" }}
-                    >
-                      {item.codeId}
-                    </span>
-                    <Award className="h-4 w-4" style={{ color: accentColor }} aria-hidden="true" />
-                  </div>
+                      <div className="mt-3 font-display text-4xl font-black tracking-tight text-[var(--ink)] group-hover:text-white">
+                        {item.metric}
+                      </div>
 
-                  <p
-                    className="mt-4 font-display text-3xl font-bold tracking-tight"
-                    style={{ color: accentColor }}
-                  >
-                    {item.metric}
-                  </p>
-                  <h3
-                    className="mt-1 font-display text-base font-semibold"
-                    style={{ color: "var(--text-primary)" }}
-                  >
-                    {item.title}
-                  </h3>
-                  <p
-                    className="mt-0.5 font-mono-tech text-xs"
-                    style={{ color: "var(--text-secondary)" }}
-                  >
-                    {item.subtitle}
-                  </p>
-                  <p
-                    className="mt-3 text-sm leading-relaxed"
-                    style={{ color: "var(--text-secondary)" }}
-                  >
-                    {item.detail}
-                  </p>
-                </div>
+                      <h3 className="mt-1 font-display text-sm font-black uppercase tracking-tight text-[var(--ink)] group-hover:text-white">
+                        {item.title}
+                      </h3>
 
-                {item.url && (
-                  <div className="mt-4 border-t pt-3" style={{ borderColor: "var(--border-subtle)" }}>
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-mono-tech text-xs font-medium hover:underline"
-                      style={{ color: accentColor }}
-                    >
-                      <span>Verify Profile</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
-                  </div>
-                )}
-              </article>
-            );
-          })}
+                      <p className="mt-0.5 font-mono-tech text-xs font-bold text-[var(--accent)] group-hover:text-white">
+                        {item.subtitle}
+                      </p>
+                    </div>
+
+                    <p className="mt-3 text-xs leading-relaxed text-[var(--soft)] group-hover:text-white/90">
+                      {item.detail}
+                    </p>
+                  </CardWrapper>
+                );
+              })}
+            </div>
+
+            {/* Contest Highlights List */}
+            <div className="mt-10 border-t-2 pt-6" style={{ borderColor: "var(--border)" }}>
+              <h3 className="font-display text-lg font-black uppercase tracking-tight text-[var(--ink)]">
+                Key Recognitions &amp; Milestones
+              </h3>
+              <ul className="mt-4 space-y-2 text-sm text-[var(--soft)]">
+                <li className="flex gap-2">
+                  <span className="font-bold text-[var(--accent)]">■</span>
+                  <span><strong>Amazon ML Summer School 2025:</strong> Selected nationwide among the top 3.5% of 85,000+ engineering applicants.</span>
+                </li>
+                <li className="flex gap-2">
+                  <span className="font-bold text-[var(--accent)]">■</span>
+                  <span><strong>Qualcomm Snapdragon Multiverse Hackathon:</strong> Top 50 engineering team across India out of 800+ teams.</span>
+                </li>
+                <li className="flex gap-2">
+                  <span className="font-bold text-[var(--accent)]">■</span>
+                  <span><strong>Scopus-Indexed Wiley–Scrivener Book Chapter:</strong> Accepted publication on Dengue Disease Spread Prediction using Machine Learning.</span>
+                </li>
+                <li className="flex gap-2">
+                  <span className="font-bold text-[var(--accent)]">■</span>
+                  <span><strong>Social Winter of Code (SWoC) 2026:</strong> Secured Rank #29 among 4,000+ open-source contributors with 825 contribution points.</span>
+                </li>
+                <li className="flex gap-2">
+                  <span className="font-bold text-[var(--accent)]">■</span>
+                  <span><strong>Competitive Coding Streak:</strong> 750+ solved on LeetCode with an active 350+ consecutive day streak; 300+ on Codeforces (max rating 1229 Pupil).</span>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>

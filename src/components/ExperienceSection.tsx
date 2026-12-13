@@ -1,131 +1,93 @@
 "use client";
 
 import React from "react";
-import { Briefcase } from "lucide-react";
 import { EXPERIENCES } from "@/data/portfolio";
 
 export function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="border-b py-16 sm:py-20"
-      style={{ borderColor: "var(--border-subtle)" }}
+      className="border-b-2 py-16 sm:py-20"
+      style={{ borderColor: "var(--border)" }}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mb-10 max-w-2xl">
-          <p
-            className="font-mono-tech text-xs uppercase tracking-widest"
-            style={{ color: "var(--accent-gold)" }}
-          >
-            03 // EXPERIENCE & LEADERSHIP
-          </p>
-          <h2
-            className="mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl"
-            style={{ color: "var(--text-primary)" }}
-          >
-            Industry, Open Source & Community
-          </h2>
-          <p className="mt-3 text-base" style={{ color: "var(--text-secondary)" }}>
-            Chronological highlights spanning upcoming data engineering &amp; SDE work, analytics
-            pipelines, open-source contributions, and technical leadership.
-          </p>
-        </div>
+        <div className="grid gap-8 lg:grid-cols-12">
+          {/* Section Heading Tag */}
+          <div className="lg:col-span-3">
+            <span className="font-mono-tech text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
+              03 // ROLES &amp; IMPACT
+            </span>
+            <h2 className="mt-2 font-display text-3xl font-black uppercase tracking-tight text-[var(--ink)] sm:text-4xl">
+              Experience
+            </h2>
+          </div>
 
-        <div className="grid gap-5 md:grid-cols-2">
-          {EXPERIENCES.map((exp) => {
-            const isUpcoming = exp.status === "Upcoming";
-            return (
-              <article
-                key={exp.id}
-                className="bento-card flex flex-col justify-between rounded-2xl p-6"
-                style={{
-                  borderColor: isUpcoming ? "var(--border-strong)" : undefined,
-                }}
-              >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span
-                      className="font-mono-tech text-[11px] uppercase tracking-wider"
-                      style={{
-                        color: isUpcoming ? "var(--accent-emerald)" : "var(--accent-cyan)",
-                      }}
-                    >
-                      {exp.codeId}
-                    </span>
-                    <span
-                      className="rounded-md px-2.5 py-0.5 font-mono-tech text-[11px]"
-                      style={{
-                        backgroundColor: isUpcoming
-                          ? "var(--accent-emerald-soft)"
-                          : "var(--bg-surface-elevated)",
-                        color: isUpcoming ? "var(--accent-emerald)" : "var(--text-muted)",
-                      }}
-                    >
-                      {exp.period} • {exp.mode}
-                    </span>
-                  </div>
+          {/* Experience Rows */}
+          <div className="lg:col-span-9">
+            <div className="space-y-4">
+              {EXPERIENCES.map((exp) => {
+                const isUpcoming = exp.status === "Upcoming";
+                return (
+                  <div
+                    key={exp.id}
+                    className="retro-card p-6"
+                    style={{
+                      borderColor: isUpcoming ? "var(--accent)" : "var(--border)",
+                    }}
+                  >
+                    <div className="grid gap-4 sm:grid-cols-12 sm:items-baseline">
+                      <div className="sm:col-span-3">
+                        <span className="font-mono-tech text-xs font-bold uppercase text-[var(--accent)]">
+                          {exp.period}
+                        </span>
+                        <p className="font-mono-tech text-[11px] uppercase text-[var(--soft)]">
+                          {exp.mode} · {exp.status}
+                        </p>
+                      </div>
 
-                  <div className="mt-3 flex items-start gap-2.5">
-                    <Briefcase
-                      className="mt-1 h-4 w-4 shrink-0"
-                      style={{ color: "var(--accent-gold)" }}
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <h3
-                        className="font-display text-lg font-bold"
-                        style={{ color: "var(--text-primary)" }}
-                      >
-                        {exp.role}
-                      </h3>
-                      <p
-                        className="text-sm font-medium"
-                        style={{ color: "var(--accent-gold)" }}
-                      >
-                        {exp.organization}
-                      </p>
+                      <div className="sm:col-span-9">
+                        <h3 className="font-display text-xl font-black uppercase tracking-tight text-[var(--ink)]">
+                          {exp.role}
+                        </h3>
+                        <p className="mt-0.5 text-sm font-bold text-[var(--accent)]">
+                          {exp.organization}
+                        </p>
+
+                        <p className="mt-3 text-sm leading-relaxed text-[var(--soft)]">
+                          {exp.summary}
+                        </p>
+
+                        <ul className="mt-3 space-y-1 text-sm text-[var(--soft)]">
+                          {exp.highlights.map((item) => (
+                            <li key={item} className="flex gap-2">
+                              <span className="font-bold text-[var(--accent)]">›</span>
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+
+                        <div className="mt-4 flex flex-wrap gap-1.5">
+                          {exp.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="rounded border px-2 py-0.5 font-mono-tech text-[11px] font-semibold"
+                              style={{
+                                borderColor: "var(--border)",
+                                backgroundColor: "var(--paper)",
+                                color: "var(--ink)",
+                              }}
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
                     </div>
                   </div>
-
-                  <p
-                    className="mt-3 text-sm leading-relaxed"
-                    style={{ color: "var(--text-secondary)" }}
-                  >
-                    {exp.summary}
-                  </p>
-
-                  <ul
-                    className="mt-3 space-y-2 text-sm leading-relaxed"
-                    style={{ color: "var(--text-secondary)" }}
-                  >
-                    {exp.highlights.map((item) => (
-                      <li key={item} className="flex gap-2">
-                        <span style={{ color: "var(--accent-gold)" }} aria-hidden="true">
-                          ›
-                        </span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-5 flex flex-wrap gap-1.5 border-t pt-4" style={{ borderColor: "var(--border-subtle)" }}>
-                  {exp.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-md border px-2 py-0.5 font-mono-tech text-[11px]"
-                      style={{
-                        borderColor: "var(--border-subtle)",
-                        color: "var(--text-muted)",
-                      }}
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            );
-          })}
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </section>
