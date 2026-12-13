@@ -1,31 +1,35 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #0e1013;
-  --paper-elevated: #16181f;
-  --ink: #f2eee5;
-  --soft: #9da3af;
-  --accent: #e84a27;
-  --accent-secondary: #d97706;
-  --border: rgba(242, 238, 229, 0.18);
-  --border-strong: #e84a27;
-  --card-shadow: 6px 6px 0px #e84a27;
-  --card-shadow-lg: 10px 10px 0px #e84a27;
-  --grid-dot: rgba(242, 238, 229, 0.06);
+  --paper: #0b0f17;
+  --paper-elevated: #131926;
+  --paper-card: #182030;
+  --ink: #f1f5f9;
+  --soft: #94a3b8;
+  --accent: #3b82f6;
+  --accent-secondary: #f59e0b;
+  --border: rgba(241, 245, 249, 0.16);
+  --border-strong: #3b82f6;
+  --card-shadow: 6px 6px 0px #1d4ed8;
+  --card-shadow-lg: 10px 10px 0px #1d4ed8;
+  --grid-dot: rgba(241, 245, 249, 0.06);
+  --progress-glow: rgba(59, 130, 246, 0.25);
 }
 
 html.light {
-  --paper: #f1ede4;
+  --paper: #f4f6fa;
   --paper-elevated: #ffffff;
-  --ink: #141414;
-  --soft: #5e5a52;
-  --accent: #e8421e;
-  --accent-secondary: #b45309;
-  --border: #141414;
-  --border-strong: #e8421e;
-  --card-shadow: 6px 6px 0px #e8421e;
-  --card-shadow-lg: 10px 10px 0px #e8421e;
-  --grid-dot: rgba(20, 20, 20, 0.08);
+  --paper-card: #ffffff;
+  --ink: #0f172a;
+  --soft: #475569;
+  --accent: #1d4ed8;
+  --accent-secondary: #d97706;
+  --border: #0f172a;
+  --border-strong: #1d4ed8;
+  --card-shadow: 6px 6px 0px #1d4ed8;
+  --card-shadow-lg: 10px 10px 0px #1d4ed8;
+  --grid-dot: rgba(15, 23, 42, 0.07);
+  --progress-glow: rgba(29, 78, 216, 0.18);
 }
 
 html {
@@ -48,20 +52,20 @@ body {
 }
 
 .font-display {
-  font-family: "Archivo Black", "Space Grotesk", "Arial Black", system-ui, sans-serif;
+  font-family: "Space Grotesk", "Arial Black", system-ui, sans-serif;
 }
 
 .font-mono-tech {
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Tactile engineering dot grid background */
+/* Tactile dot grid */
 .tactile-grid {
   background-image: radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px);
   background-size: 28px 28px;
 }
 
-/* 3D Offset Card Styling */
+/* Retro-Brutalist 3D Card */
 .retro-card {
   background-color: var(--paper-elevated);
   border: 1.5px solid var(--border);
@@ -75,7 +79,42 @@ body {
   box-shadow: var(--card-shadow);
 }
 
-/* 3D Scene for neural/data stack */
+/* Photo Portrait in About section (matching reference site portrait style) */
+.portrait-frame {
+  display: block;
+  width: 100%;
+  max-width: 18rem;
+  height: 23rem;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  box-shadow: var(--card-shadow-lg);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.portrait-frame:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 14px 14px 0px var(--accent);
+}
+
+/* Continuous Section Scroll Progress Bar */
+.section-progress-track {
+  width: 100%;
+  height: 3px;
+  background-color: var(--border);
+  border-radius: 9999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.section-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+  transform-origin: left center;
+}
+
+/* 3D Scene for neural/data stack in hero */
 .scene-3d {
   position: relative;
   height: 28rem;
@@ -109,7 +148,7 @@ body {
   background-image: radial-gradient(var(--border) 1.2px, transparent 1.2px);
   background-size: 24px 24px;
   transform: translateZ(calc((var(--i) - 1.5) * (34px + var(--sp, 0) * 1px)));
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
   transition: transform 0.2s ease-out;
 }
 

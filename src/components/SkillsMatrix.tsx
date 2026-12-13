@@ -2,22 +2,27 @@
 
 import React from "react";
 import { SKILL_GROUPS } from "@/data/portfolio";
+import { SectionProgress } from "./SectionProgress";
 
 export function SkillsMatrix() {
+
   return (
     <section
       id="skills"
-      className="border-b-2 py-16 sm:py-20"
+      className="border-b-2 py-16 sm:py-24"
       style={{ borderColor: "var(--border)" }}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        {/* Continuous Section Scroll Progress */}
+        <SectionProgress label="Technical Tooling & Frameworks" code="SEC // 05" />
+
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Section Heading Tag */}
           <div className="lg:col-span-3">
             <span className="font-mono-tech text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
               05 // TECHNICAL ARSENAL
             </span>
-            <h2 className="mt-2 font-display text-3xl font-black uppercase tracking-tight text-[var(--ink)] sm:text-4xl">
+            <h2 className="mt-2 font-display text-4xl font-black uppercase tracking-tight text-[var(--ink)] sm:text-5xl">
               Skills
             </h2>
             <p className="mt-2 text-sm text-[var(--soft)]">

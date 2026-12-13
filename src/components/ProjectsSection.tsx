@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Code2, ExternalLink, Layers } from "lucide-react";
 import { PROJECTS, ProjectCategory } from "@/data/portfolio";
+import { SectionProgress } from "./SectionProgress";
 
 const CATEGORIES: Array<"All" | ProjectCategory> = [
   "All",
@@ -23,16 +24,19 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="border-b-2 py-16 sm:py-20"
+      className="border-b-2 py-16 sm:py-24"
       style={{ borderColor: "var(--border)" }}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        {/* Continuous Section Scroll Progress */}
+        <SectionProgress label="Selected Engineering Systems" code="SEC // 02" />
+
         <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <span className="font-mono-tech text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
-              02 // SELECTED CODE &amp; REPOSITORIES
+              02 // CODE &amp; ARCHITECTURES
             </span>
-            <h2 className="mt-2 font-display text-3xl font-black uppercase tracking-tight text-[var(--ink)] sm:text-4xl">
+            <h2 className="mt-2 font-display text-4xl font-black uppercase tracking-tight text-[var(--ink)] sm:text-5xl">
               Projects
             </h2>
             <p className="mt-2 text-base text-[var(--soft)]">
@@ -64,7 +68,7 @@ export function ProjectsSection() {
           </div>
         </div>
 
-        {/* Editorial Project List */}
+        {/* Project List */}
         <div className="space-y-6">
           {filtered.map((project) => (
             <article
@@ -72,7 +76,7 @@ export function ProjectsSection() {
               className="retro-card p-6 sm:p-8"
             >
               <div className="grid gap-6 lg:grid-cols-12">
-                {/* Left: Code, Category, Giant Heading */}
+                {/* Left: Code, Category, Heading */}
                 <div className="lg:col-span-5">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono-tech text-xs font-bold uppercase text-[var(--accent)]">

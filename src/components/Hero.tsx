@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { ArrowDownRight, Download, Github, Linkedin, Mail, Terminal } from "lucide-react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { SITE_CONFIG } from "@/data/portfolio";
 
 interface HeroProps {
@@ -11,21 +12,29 @@ interface HeroProps {
 export function Hero({ onOpenResume }: HeroProps) {
   const h1Ref = useRef<HTMLHeadingElement>(null);
   const stackRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.3]);
+  const heroY = useTransform(scrollYProgress, [0, 0.8], [0, 60]);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const h1 = h1Ref.current;
     const stack = stackRef.current;
 
-    // Helper for 3D extrusion text shadow
+    // Helper for 3D extrusion text shadow in Electric Cobalt Blue
     const updateExtrusion = (dx: number, dy: number) => {
       if (!h1) return;
-      const steps = 12;
+      const steps = 14;
       const shadows: string[] = [];
       for (let i = 1; i <= steps; i++) {
-        const x = (dx * i * 0.9).toFixed(1);
-        const y = (dy * i * 0.9).toFixed(1);
-        // Terracotta gradient down to deeper rust
+        const x = (dx * i * 0.95).toFixed(1);
+        const y = (dy * i * 0.95).toFixed(1);
         shadows.push(`${x}px ${y}px 0px var(--accent)`);
       }
       h1.style.textShadow = shadows.join(", ");
@@ -41,10 +50,10 @@ export function Hero({ onOpenResume }: HeroProps) {
       const my = e.clientY / window.innerHeight - 0.5;
 
       if (stack) {
-        stack.style.setProperty("--rx", `${mx * 22}deg`);
+        stack.style.setProperty("--rx", `${mx * 24}deg`);
         stack.style.setProperty("--ry", `${-my * 14}deg`);
       }
-      updateExtrusion(0.85 - mx * 1.2, 0.85 - my * 1.2);
+      updateExtrusion(0.85 - mx * 1.3, 0.85 - my * 1.3);
     };
 
     const handleScroll = () => {
@@ -54,7 +63,7 @@ export function Hero({ onOpenResume }: HeroProps) {
       stack.style.setProperty("--sp", `${spread}`);
     };
 
-    // Gentle ambient spin for 3D scene
+    // Ambient 3D rotation
     const start = performance.now();
     const tick = (now: number) => {
       if (stack) {
@@ -76,21 +85,25 @@ export function Hero({ onOpenResume }: HeroProps) {
   }, []);
 
   const layers = [
-    { title: "00 / Ingestion", dots: [[20, 25], [70, 30], [45, 65]] },
+    { title: "00 / Data Ingestion", dots: [[20, 25], [70, 30], [45, 65]] },
     { title: "01 / Vector Embeddings", dots: [[30, 40], [60, 20], [80, 60], [25, 75]] },
-    { title: "02 / 11-Signal Ranking", dots: [[15, 30], [50, 45], [75, 70], [40, 80], [85, 25]] },
+    { title: "02 / 11-Signal Hybrid Ranking", dots: [[15, 30], [50, 45], [75, 70], [40, 80], [85, 25]] },
     { title: "03 / Deployed Inference", dots: [[35, 35], [65, 55], [50, 80]] },
   ];
 
   return (
-    <section className="relative overflow-hidden border-b-2 py-12 sm:py-20" style={{ borderColor: "var(--border)" }}>
+    <motion.section
+      ref={sectionRef}
+      style={{ opacity: heroOpacity, y: heroY, borderColor: "var(--border)" }}
+      className="relative overflow-hidden border-b-2 py-12 sm:py-20"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Bold Editorial Typography + Bio */}
           <div className="lg:col-span-7">
             {/* Status Pill */}
             <div
-              className="inline-flex items-center gap-2 rounded-md border-2 px-3 py-1 font-mono-tech text-xs font-semibold uppercase tracking-wider"
+              className="inline-flex items-center gap-2 rounded border-2 px-3 py-1 font-mono-tech text-xs font-semibold uppercase tracking-wider"
               style={{
                 borderColor: "var(--border)",
                 backgroundColor: "var(--paper-elevated)",
@@ -124,7 +137,7 @@ export function Hero({ onOpenResume }: HeroProps) {
               <span className="font-bold text-[var(--accent)]">data pipelines</span>, and high-performance software.
             </p>
 
-            {/* Facts Table with crisp dividers */}
+            {/* Facts Table with crisp horizontal rules matching reference */}
             <div className="mt-8 max-w-xl border-y-2 font-mono-tech text-xs sm:text-sm" style={{ borderColor: "var(--border)" }}>
               <div className="flex items-center justify-between py-2.5">
                 <span className="font-bold uppercase text-[var(--ink)]">NIT Agartala</span>
@@ -140,7 +153,7 @@ export function Hero({ onOpenResume }: HeroProps) {
               </div>
             </div>
 
-            {/* Primary Action Buttons */}
+            {/* Action Buttons */}
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
@@ -257,6 +270,6 @@ export function Hero({ onOpenResume }: HeroProps) {
           </div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

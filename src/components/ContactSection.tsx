@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Check, Copy, Github, Linkedin, Mail, Send, Terminal } from "lucide-react";
 import { SITE_CONFIG } from "@/data/portfolio";
+import { SectionProgress } from "./SectionProgress";
 
 export function ContactSection() {
   const [name, setName] = useState("");
@@ -67,13 +68,16 @@ export function ContactSection() {
   return (
     <section id="contact" className="py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        {/* Continuous Section Scroll Progress */}
+        <SectionProgress label="Direct Inquiries & Connectivity" code="SEC // 06" />
+
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Section Heading Tag */}
           <div className="lg:col-span-3">
             <span className="font-mono-tech text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
               06 // CONNECT
             </span>
-            <h2 className="mt-2 font-display text-3xl font-black uppercase tracking-tight text-[var(--ink)] sm:text-4xl">
+            <h2 className="mt-2 font-display text-4xl font-black uppercase tracking-tight text-[var(--ink)] sm:text-5xl">
               Contact
             </h2>
           </div>
@@ -167,7 +171,7 @@ export function ContactSection() {
               </div>
             </div>
 
-            {/* Optional Fast Message Form */}
+            {/* Direct Message Form */}
             <div className="retro-card mt-8 p-6 sm:p-8">
               <span className="font-mono-tech text-xs font-bold uppercase text-[var(--accent)]">
                 Or Send a Direct Note

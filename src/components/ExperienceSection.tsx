@@ -2,24 +2,32 @@
 
 import React from "react";
 import { EXPERIENCES } from "@/data/portfolio";
+import { SectionProgress } from "./SectionProgress";
 
 export function ExperienceSection() {
+
   return (
     <section
       id="experience"
-      className="border-b-2 py-16 sm:py-20"
+      className="border-b-2 py-16 sm:py-24"
       style={{ borderColor: "var(--border)" }}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        {/* Continuous Section Scroll Progress */}
+        <SectionProgress label="Industry, Open Source & Leadership" code="SEC // 03" />
+
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Section Heading Tag */}
           <div className="lg:col-span-3">
             <span className="font-mono-tech text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
               03 // ROLES &amp; IMPACT
             </span>
-            <h2 className="mt-2 font-display text-3xl font-black uppercase tracking-tight text-[var(--ink)] sm:text-4xl">
+            <h2 className="mt-2 font-display text-4xl font-black uppercase tracking-tight text-[var(--ink)] sm:text-5xl">
               Experience
             </h2>
+            <p className="mt-2 text-xs font-mono-tech uppercase text-[var(--soft)]">
+              Work History &amp; Leadership
+            </p>
           </div>
 
           {/* Experience Rows */}
@@ -36,7 +44,7 @@ export function ExperienceSection() {
                     }}
                   >
                     <div className="grid gap-4 sm:grid-cols-12 sm:items-baseline">
-                      <div className="sm:col-span-3">
+                      <div className="sm:col-span-4">
                         <span className="font-mono-tech text-xs font-bold uppercase text-[var(--accent)]">
                           {exp.period}
                         </span>
@@ -45,7 +53,7 @@ export function ExperienceSection() {
                         </p>
                       </div>
 
-                      <div className="sm:col-span-9">
+                      <div className="sm:col-span-8">
                         <h3 className="font-display text-xl font-black uppercase tracking-tight text-[var(--ink)]">
                           {exp.role}
                         </h3>
