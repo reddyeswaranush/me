@@ -1,22 +1,38 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { ACHIEVEMENTS } from "@/data/portfolio";
-import { SectionProgress } from "./SectionProgress";
+import { TiltCard } from "./TiltCard";
 
 export function ProofBento() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start 85%", "end 15%"],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 22,
+  });
+
+  // 3D Car Dash Trajectory values
+  const dashX = useTransform(smoothProgress, [0, 0.45], [-180, 0]);
+  const dashY = useTransform(smoothProgress, [0, 0.45], [60, 0]);
+  const dashZ = useTransform(smoothProgress, [0, 0.45], [140, 0]);
+  const dashRotateZ = useTransform(smoothProgress, [0, 0.45], [-8, 0]);
+  const gridOpacity = useTransform(smoothProgress, [0, 0.3], [0, 1]);
 
   return (
     <section
+      ref={sectionRef}
       id="proof"
-      className="border-b-2 py-16 sm:py-24"
-      style={{ borderColor: "var(--border)" }}
+      className="relative overflow-hidden border-b-2 py-16 sm:py-24"
+      style={{ borderColor: "var(--border)", perspective: 1200 }}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Continuous Section Scroll Progress */}
-        <SectionProgress label="Competitive Programming & Hackathons" code="SEC // 04" />
-
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Section Heading Tag */}
           <div className="lg:col-span-3">
@@ -31,8 +47,18 @@ export function ProofBento() {
             </p>
           </div>
 
-          {/* Cards Grid */}
-          <div className="lg:col-span-9">
+          {/* 3D Car Dash Grid Container */}
+          <motion.div
+            style={{
+              x: dashX,
+              y: dashY,
+              z: dashZ,
+              rotateZ: dashRotateZ,
+              opacity: gridOpacity,
+              transformStyle: "preserve-3d",
+            }}
+            className="lg:col-span-9"
+          >
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {ACHIEVEMENTS.map((item) => {
                 const CardWrapper = item.url ? "a" : "div";
@@ -41,36 +67,37 @@ export function ProofBento() {
                   : {};
 
                 return (
-                  <CardWrapper
-                    key={item.id}
-                    {...linkProps}
-                    className="retro-card group flex min-h-[13rem] flex-col justify-between p-5 text-inherit no-underline transition-all hover:bg-[var(--accent)] hover:text-white"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono-tech text-[11px] font-bold uppercase text-[var(--soft)] group-hover:text-white">
-                          {item.codeId}
-                        </span>
-                        {item.url && <ArrowUpRight className="h-4 w-4" />}
+                  <TiltCard key={item.id} maxTilt={14}>
+                    <CardWrapper
+                      {...linkProps}
+                      className="group flex min-h-[13rem] flex-col justify-between p-5 text-inherit no-underline"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between">
+                          <span className="font-mono-tech text-[11px] font-bold uppercase text-[var(--soft)] group-hover:text-[var(--accent)]">
+                            {item.codeId}
+                          </span>
+                          {item.url && <ArrowUpRight className="h-4 w-4" />}
+                        </div>
+
+                        <div className="mt-3 font-display text-4xl font-black tracking-tight text-[var(--ink)]">
+                          {item.metric}
+                        </div>
+
+                        <h3 className="mt-1 font-display text-sm font-black uppercase tracking-tight text-[var(--ink)]">
+                          {item.title}
+                        </h3>
+
+                        <p className="mt-0.5 font-mono-tech text-xs font-bold text-[var(--accent)]">
+                          {item.subtitle}
+                        </p>
                       </div>
 
-                      <div className="mt-3 font-display text-4xl font-black tracking-tight text-[var(--ink)] group-hover:text-white">
-                        {item.metric}
-                      </div>
-
-                      <h3 className="mt-1 font-display text-sm font-black uppercase tracking-tight text-[var(--ink)] group-hover:text-white">
-                        {item.title}
-                      </h3>
-
-                      <p className="mt-0.5 font-mono-tech text-xs font-bold text-[var(--accent)] group-hover:text-white">
-                        {item.subtitle}
+                      <p className="mt-3 text-xs leading-relaxed text-[var(--soft)]">
+                        {item.detail}
                       </p>
-                    </div>
-
-                    <p className="mt-3 text-xs leading-relaxed text-[var(--soft)] group-hover:text-white/90">
-                      {item.detail}
-                    </p>
-                  </CardWrapper>
+                    </CardWrapper>
+                  </TiltCard>
                 );
               })}
             </div>
@@ -103,7 +130,7 @@ export function ProofBento() {
                 </li>
               </ul>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Code2, ExternalLink, Layers } from "lucide-react";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { PROJECTS, ProjectCategory } from "@/data/portfolio";
-import { SectionProgress } from "./SectionProgress";
+import { TiltCard } from "./TiltCard";
 
 const CATEGORIES: Array<"All" | ProjectCategory> = [
   "All",
@@ -15,6 +16,20 @@ const CATEGORIES: Array<"All" | ProjectCategory> = [
 
 export function ProjectsSection() {
   const [selectedCategory, setSelectedCategory] = useState<"All" | ProjectCategory>("All");
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start 85%", "end 15%"],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 90,
+    damping: 24,
+  });
+
+  const containerZ = useTransform(smoothProgress, [0, 0.4], [-60, 0]);
+  const containerOpacity = useTransform(smoothProgress, [0, 0.3], [0, 1]);
 
   const filtered =
     selectedCategory === "All"
@@ -23,14 +38,12 @@ export function ProjectsSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="projects"
-      className="border-b-2 py-16 sm:py-24"
-      style={{ borderColor: "var(--border)" }}
+      className="relative overflow-hidden border-b-2 py-16 sm:py-24"
+      style={{ borderColor: "var(--border)", perspective: 1200 }}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Continuous Section Scroll Progress */}
-        <SectionProgress label="Selected Engineering Systems" code="SEC // 02" />
-
         <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <span className="font-mono-tech text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
@@ -68,12 +81,16 @@ export function ProjectsSection() {
           </div>
         </div>
 
-        {/* Project List */}
-        <div className="space-y-6">
+        {/* 3D Container for Projects */}
+        <motion.div
+          style={{ z: containerZ, opacity: containerOpacity, transformStyle: "preserve-3d" }}
+          className="space-y-6"
+        >
           {filtered.map((project) => (
-            <article
+            <TiltCard
               key={project.slug}
-              className="retro-card p-6 sm:p-8"
+              className="p-6 sm:p-8"
+              maxTilt={8}
             >
               <div className="grid gap-6 lg:grid-cols-12">
                 {/* Left: Code, Category, Heading */}
@@ -193,9 +210,9 @@ export function ProjectsSection() {
                   </div>
                 </div>
               </div>
-            </article>
+            </TiltCard>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

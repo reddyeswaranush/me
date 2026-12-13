@@ -2,8 +2,9 @@
 
 import React, { useState } from "react";
 import { Check, Copy, Github, Linkedin, Mail, Send, Terminal } from "lucide-react";
+import { motion } from "framer-motion";
 import { SITE_CONFIG } from "@/data/portfolio";
-import { SectionProgress } from "./SectionProgress";
+import { TiltCard } from "./TiltCard";
 
 export function ContactSection() {
   const [name, setName] = useState("");
@@ -66,11 +67,19 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Continuous Section Scroll Progress */}
-        <SectionProgress label="Direct Inquiries & Connectivity" code="SEC // 06" />
+    <section id="contact" className="relative overflow-hidden py-16 sm:py-24">
+      {/* 3D Infinite Kinetic Marquee Background */}
+      <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 select-none overflow-hidden opacity-10">
+        <motion.div
+          animate={{ x: [0, -1000] }}
+          transition={{ repeat: Infinity, duration: 25, ease: "linear" }}
+          className="whitespace-nowrap font-display text-7xl font-black uppercase tracking-tighter text-[var(--ink)] sm:text-9xl"
+        >
+          LET&apos;S BUILD SOMETHING IMPACTFUL · LET&apos;S BUILD SOMETHING IMPACTFUL ·
+        </motion.div>
+      </div>
 
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Section Heading Tag */}
           <div className="lg:col-span-3">
@@ -83,8 +92,8 @@ export function ContactSection() {
           </div>
 
           <div className="lg:col-span-9">
-            {/* Big Contact Banner */}
-            <div className="retro-card p-6 sm:p-10">
+            {/* Big 3D Contact Banner */}
+            <TiltCard className="p-6 sm:p-10" maxTilt={8}>
               <span className="font-mono-tech text-xs font-bold uppercase text-[var(--accent)]">
                 Direct Inquiries &amp; Opportunities
               </span>
@@ -127,7 +136,7 @@ export function ContactSection() {
               )}
 
               {/* Social Quick Buttons */}
-              <div className="mt-8 flex flex-wrap gap-2 pt-6 border-t-2" style={{ borderColor: "var(--border)" }}>
+              <div className="mt-8 flex flex-wrap gap-2 border-t-2 pt-6" style={{ borderColor: "var(--border)" }}>
                 <a
                   href={SITE_CONFIG.socials.github}
                   target="_blank"
@@ -169,7 +178,7 @@ export function ContactSection() {
                   <span>Codeforces ↗</span>
                 </a>
               </div>
-            </div>
+            </TiltCard>
 
             {/* Direct Message Form */}
             <div className="retro-card mt-8 p-6 sm:p-8">

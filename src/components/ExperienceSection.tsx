@@ -1,21 +1,34 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { EXPERIENCES } from "@/data/portfolio";
-import { SectionProgress } from "./SectionProgress";
+import { TiltCard } from "./TiltCard";
 
 export function ExperienceSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start 85%", "end 15%"],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 90,
+    damping: 24,
+  });
+
+  const xOffset = useTransform(smoothProgress, [0, 0.4], [-80, 0]);
+  const rotateY = useTransform(smoothProgress, [0, 0.4], [15, 0]);
+  const opacity = useTransform(smoothProgress, [0, 0.3], [0, 1]);
 
   return (
     <section
+      ref={sectionRef}
       id="experience"
-      className="border-b-2 py-16 sm:py-24"
-      style={{ borderColor: "var(--border)" }}
+      className="relative overflow-hidden border-b-2 py-16 sm:py-24"
+      style={{ borderColor: "var(--border)", perspective: 1200 }}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Continuous Section Scroll Progress */}
-        <SectionProgress label="Industry, Open Source & Leadership" code="SEC // 03" />
-
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Section Heading Tag */}
           <div className="lg:col-span-3">
@@ -30,15 +43,18 @@ export function ExperienceSection() {
             </p>
           </div>
 
-          {/* Experience Rows */}
-          <div className="lg:col-span-9">
+          {/* Experience Assembly Track */}
+          <motion.div
+            style={{ x: xOffset, rotateY, opacity, transformStyle: "preserve-3d" }}
+            className="lg:col-span-9"
+          >
             <div className="space-y-4">
               {EXPERIENCES.map((exp) => {
                 const isUpcoming = exp.status === "Upcoming";
                 return (
-                  <div
+                  <TiltCard
                     key={exp.id}
-                    className="retro-card p-6"
+                    className="p-6"
                     style={{
                       borderColor: isUpcoming ? "var(--accent)" : "var(--border)",
                     }}
@@ -91,11 +107,11 @@ export function ExperienceSection() {
                         </div>
                       </div>
                     </div>
-                  </div>
+                  </TiltCard>
                 );
               })}
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
