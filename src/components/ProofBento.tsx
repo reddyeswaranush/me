@@ -1,12 +1,17 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { ACHIEVEMENTS } from "@/data/portfolio";
+import { Metric, useProg } from "./Scroll";
 
 export function ProofBento() {
+  const ref = useRef<HTMLElement>(null);
+  // Finish counting when roughly five-sixths of the section has entered the viewport.
+  const p = useProg(ref, ["start 0.9", "start 0.167"]);
   return (
     <section
+      ref={ref}
       id="proof"
       className="border-b-2 py-16 sm:py-24"
       style={{ borderColor: "var(--border)" }}
@@ -47,9 +52,7 @@ export function ProofBento() {
                         {item.url && <ArrowUpRight className="h-4 w-4" />}
                       </div>
 
-                      <div className="mt-3 font-display text-4xl font-black tracking-tight text-[var(--ink)] group-hover:text-[var(--accent-contrast)]">
-                        {item.metric}
-                      </div>
+                      <Metric value={item.metric} p={p} className="mt-3 font-display text-4xl font-black tracking-tight text-[var(--ink)] group-hover:text-[var(--accent-contrast)] tabular-nums" />
 
                       <h3 className="mt-1 font-display text-sm font-black uppercase tracking-tight text-[var(--ink)] group-hover:text-[var(--accent-contrast)]">
                         {item.title}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, Code2, ExternalLink, Layers } from "lucide-react";
 import { PROJECTS, ProjectCategory } from "@/data/portfolio";
 import { motion } from "framer-motion";
+import { ScrollCard } from "./Scroll";
 
 const CATEGORIES: Array<"All" | ProjectCategory> = [
   "All",
@@ -67,9 +68,9 @@ export function ProjectsSection() {
 
         {/* Project List */}
         <div className="space-y-6">
-          {filtered.map((project) => (
+          {filtered.map((project, idx) => (
+            <ScrollCard key={project.slug} i={idx}>
             <motion.article
-              key={project.slug}
               className="retro-card p-6 sm:p-8"
               initial={{ opacity: 0, z: -60, rotateX: 8, y: 35 }}
               whileInView={{ opacity: 1, z: 0, rotateX: 0, y: 0 }}
@@ -196,6 +197,7 @@ export function ProjectsSection() {
                 </div>
               </div>
             </motion.article>
+            </ScrollCard>
           ))}
         </div>
       </div>

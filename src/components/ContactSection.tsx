@@ -70,7 +70,7 @@ export function ContactSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="contact-stage">
           <div className="contact-marquee" aria-hidden="true">
-            <span>LET&apos;S BUILD SOMETHING IMPACTFUL&nbsp; · &nbsp;LET&apos;S BUILD SOMETHING IMPACTFUL&nbsp; · &nbsp;</span>
+            <span>LET&apos;S BUILD SOMETHING IMPACTFUL</span>
           </div>
           <div className="grid gap-8 lg:grid-cols-12">
           {/* Section Heading Tag */}

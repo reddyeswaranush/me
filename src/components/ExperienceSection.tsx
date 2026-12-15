@@ -1,13 +1,17 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import { motion } from "framer-motion";
 import { EXPERIENCES } from "@/data/portfolio";
+import { TimelineDot, TimelineLine, useProg } from "./Scroll";
 
 export function ExperienceSection() {
+  const ref = useRef<HTMLElement>(null);
+  const p = useProg(ref, ["start 0.55", "end 0.8"]);
 
   return (
     <section
+      ref={ref}
       id="experience"
       className="border-b-2 py-16 sm:py-24"
       style={{ borderColor: "var(--border)" }}
@@ -29,12 +33,14 @@ export function ExperienceSection() {
 
           {/* Experience Rows */}
           <div className="lg:col-span-9">
-            <div className="space-y-4">
-              {EXPERIENCES.map((exp) => {
+            <div className="relative space-y-4">
+              <TimelineLine p={p} />
+              {EXPERIENCES.map((exp, i) => {
                 const isUpcoming = exp.status === "Upcoming";
                 return (
+                  <div key={exp.id} className="relative">
+                  <TimelineDot p={p} at={(i / EXPERIENCES.length) * 0.85} />
                   <motion.div
-                    key={exp.id}
                     className="retro-card p-6"
                     initial={{ opacity: 0, x: -100, rotateY: 15, z: -40 }}
                     whileInView={{ opacity: 1, x: 0, rotateY: 0, z: 0 }}
@@ -94,6 +100,7 @@ export function ExperienceSection() {
                       </div>
                     </div>
                   </motion.div>
+                  </div>
                 );
               })}
             </div>

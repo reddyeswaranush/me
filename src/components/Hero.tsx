@@ -2,8 +2,9 @@
 
 import React, { useEffect, useRef } from "react";
 import { ArrowDownRight, Download, Github, Linkedin, Mail, Terminal } from "lucide-react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useTransform } from "framer-motion";
 import { SITE_CONFIG } from "@/data/portfolio";
+import { useProg } from "./Scroll";
 
 interface HeroProps {
   onOpenResume: () => void;
@@ -14,13 +15,11 @@ export function Hero({ onOpenResume }: HeroProps) {
   const stackRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
+  const scrollYProgress = useProg(sectionRef, ["start start", "end start"]);
 
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.3]);
-  const heroY = useTransform(scrollYProgress, [0, 0.8], [0, 60]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
+  const heroY = useTransform(scrollYProgress, [0, 1], [0, -140]);
+  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 0.86]);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -92,7 +91,7 @@ export function Hero({ onOpenResume }: HeroProps) {
   return (
     <motion.section
       ref={sectionRef}
-      style={{ opacity: heroOpacity, y: heroY, borderColor: "var(--border)" }}
+      style={{ opacity: heroOpacity, y: heroY, scale: heroScale, borderColor: "var(--border)" }}
       className="relative overflow-hidden border-b-2 py-12 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">

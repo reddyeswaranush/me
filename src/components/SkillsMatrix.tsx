@@ -1,39 +1,18 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import { SKILL_GROUPS } from "@/data/portfolio";
-import { motion } from "framer-motion";
-
-const skillGroupVariants = {
-  hidden: { opacity: 0, y: -50, rotateX: 25, transformPerspective: 900 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    rotateX: 0,
-    transition: { duration: 0.7, staggerChildren: 0.045, delayChildren: 0.12 },
-  },
-};
-
-const skillBadgeVariants = {
-  hidden: { opacity: 0, y: -90, z: 140, rotateX: 65, rotateY: -28, rotateZ: -12, scale: 0.75 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    z: 0,
-    rotateX: 0,
-    rotateY: 0,
-    rotateZ: 0,
-    scale: 1,
-    transition: { type: "spring" as const, stiffness: 145, damping: 15, mass: 0.65 },
-  },
-};
+import { ScatterChip, useProg } from "./Scroll";
 
 export function SkillsMatrix() {
+  const ref = useRef<HTMLElement>(null);
+  const p = useProg(ref, ["start 0.95", "end 0.9"]);
 
   return (
     <section
+      ref={ref}
       id="skills"
-      className="border-b-2 py-16 sm:py-24"
+      className="overflow-x-clip border-b-2 py-16 sm:py-24"
       style={{ borderColor: "var(--border)" }}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -55,15 +34,7 @@ export function SkillsMatrix() {
           <div className="lg:col-span-9">
             <div className="space-y-6">
               {SKILL_GROUPS.map((group) => (
-                <motion.div
-                  key={group.codeId}
-                  className="grid gap-2 border-t-2 pt-4 first:border-t-0 sm:grid-cols-12"
-                  variants={skillGroupVariants}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, amount: 0.25 }}
-                  style={{ borderColor: "var(--border)", transformStyle: "preserve-3d" }}
-                >
+                <div key={group.codeId} className="grid gap-2 border-t-2 pt-4 first:border-t-0 sm:grid-cols-12" style={{ borderColor: "var(--border)" }}>
                   <div className="sm:col-span-4">
                     <span className="font-mono-tech text-xs font-bold uppercase text-[var(--accent)]">
                       {group.codeId}
@@ -75,21 +46,12 @@ export function SkillsMatrix() {
 
                   <div className="flex flex-wrap gap-2 sm:col-span-8">
                     {group.items.map((skill) => (
-                      <motion.span
-                        key={skill}
-                        className="rounded border-2 px-3 py-1 font-mono-tech text-xs font-bold transition-all hover:translate-y-[-2px] hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-[var(--accent-contrast)] hover:shadow-[3px_3px_0px_var(--ink)]"
-                        variants={skillBadgeVariants}
-                        style={{ transformStyle: "preserve-3d",
-                          borderColor: "var(--border)",
+                      <ScatterChip key={skill} s={skill} p={p} className="rounded border-2 px-3 py-1 font-mono-tech text-xs font-bold transition-all hover:translate-y-[-2px] hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-[var(--accent-contrast)] hover:shadow-[3px_3px_0px_var(--ink)]" style={{ borderColor: "var(--border)",
                           backgroundColor: "var(--paper-elevated)",
-                          color: "var(--ink)",
-                        }}
-                      >
-                        {skill}
-                      </motion.span>
+                          color: "var(--ink)" }} />
                     ))}
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>

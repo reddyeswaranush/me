@@ -5,6 +5,7 @@ import Image from "next/image";
 import { GraduationCap, Brain, Target, Compass } from "lucide-react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { EDUCATION, MINDSET_PILLARS, SITE_CONFIG } from "@/data/portfolio";
+import { PhotoReveal, ScrollWords } from "./Scroll";
 
 export function AboutBento() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -57,9 +58,7 @@ export function AboutBento() {
                   <span className="font-bold text-[var(--accent)]">data pipelines</span>, and high-performance software.
                 </p>
 
-                <p className="mt-4 text-base leading-relaxed text-[var(--soft)] sm:text-lg">
-                  I approach problem-solving by first understanding the problem deeply, breaking it into smaller components, and engineering solutions that balance theoretical algorithms with production maintainability. Competitive programming built my problem-solving discipline and edge-case rigor; working on AI/ML systems taught me how to turn models into complete, reliable products people can actually use.
-                </p>
+                <ScrollWords className="mt-4 text-base leading-relaxed text-[var(--soft)] sm:text-lg" text={"I approach problem-solving by first understanding the problem deeply, breaking it into smaller components, and engineering solutions that balance theoretical algorithms with production maintainability. Competitive programming built my problem-solving discipline and edge-case rigor; working on AI/ML systems taught me how to turn models into complete, reliable products people can actually use."} />
 
                 <p className="mt-3 text-sm font-mono-tech text-[var(--soft)]">
                   Upcoming Data Engineering Intern &amp; SDE Trainee at <strong>Sigmoid Analytics</strong> (Starting January 2027) · NIT Agartala B.Tech CSE (CGPA 8.82).
@@ -108,7 +107,8 @@ export function AboutBento() {
                 className="flex flex-col items-center lg:col-span-5 lg:items-end"
               >
                 <div className="relative">
-                  <Image
+                  <PhotoReveal>
+<Image
                     src="/images/eswar.jpg"
                     alt="Reddy Eswar Anush"
                     width={340}
@@ -116,6 +116,7 @@ export function AboutBento() {
                     priority
                     className="portrait-frame"
                   />
+</PhotoReveal>
                   <div
                     className="mt-3 text-center font-mono-tech text-xs font-bold uppercase tracking-wider text-[var(--ink)]"
                   >
