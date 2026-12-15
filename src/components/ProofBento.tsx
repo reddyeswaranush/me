@@ -1,36 +1,66 @@
 "use client";
 
 import React, { useRef } from "react";
-import { ArrowUpRight } from "lucide-react";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { ArrowUpRight, Gauge } from "lucide-react";
+import { motion } from "framer-motion";
 import { ACHIEVEMENTS } from "@/data/portfolio";
 import { TiltCard } from "./TiltCard";
+import { AnimatedMetric } from "./AnimatedMetric";
+
+const CAR_TRAJECTORIES = [
+  {
+    // Car 0: LeetCode - Dashing in from left lane
+    initial: { x: -340, y: 30, z: 120, rotateZ: -12, skewX: -8, opacity: 0 },
+    inView: { x: 0, y: 0, z: 0, rotateZ: 0, skewX: 0, opacity: 1 },
+    transition: { type: "spring" as const, stiffness: 130, damping: 15, mass: 0.8, delay: 0.05 },
+    laneLabel: "LANE // 01 · ACCELERATING",
+  },
+  {
+    // Car 1: Amazon MLSS - Overtaking from center-top
+    initial: { x: 30, y: -260, z: 180, rotateX: 35, opacity: 0 },
+    inView: { x: 0, y: 0, z: 0, rotateX: 0, opacity: 1 },
+    transition: { type: "spring" as const, stiffness: 125, damping: 15, mass: 0.8, delay: 0.15 },
+    laneLabel: "LANE // 02 · HIGH OVERTAKE",
+  },
+  {
+    // Car 2: Scopus - Right lane turbo
+    initial: { x: 340, y: -25, z: 140, rotateZ: 14, skewX: 10, opacity: 0 },
+    inView: { x: 0, y: 0, z: 0, rotateZ: 0, skewX: 0, opacity: 1 },
+    transition: { type: "spring" as const, stiffness: 130, damping: 15, mass: 0.8, delay: 0.25 },
+    laneLabel: "LANE // 03 · TURBO INLET",
+  },
+  {
+    // Car 3: Qualcomm - Drift entry from bottom-left
+    initial: { x: -280, y: 180, z: 100, rotateZ: -10, skewX: -6, opacity: 0 },
+    inView: { x: 0, y: 0, z: 0, rotateZ: 0, skewX: 0, opacity: 1 },
+    transition: { type: "spring" as const, stiffness: 130, damping: 15, mass: 0.8, delay: 0.35 },
+    laneLabel: "LANE // 04 · DRIFT APEX",
+  },
+  {
+    // Car 4: Codeforces - Center launch with depth plunge
+    initial: { y: -200, z: 320, scale: 1.3, rotateY: 22, opacity: 0 },
+    inView: { y: 0, z: 0, scale: 1, rotateY: 0, opacity: 1 },
+    transition: { type: "spring" as const, stiffness: 140, damping: 16, mass: 0.9, delay: 0.45 },
+    laneLabel: "LANE // 05 · FULL THROTTLE",
+  },
+  {
+    // Car 5: SWoC - Speed slide from bottom-right
+    initial: { x: 280, y: 180, z: 100, rotateZ: 10, skewX: 8, opacity: 0 },
+    inView: { x: 0, y: 0, z: 0, rotateZ: 0, skewX: 0, opacity: 1 },
+    transition: { type: "spring" as const, stiffness: 130, damping: 15, mass: 0.8, delay: 0.55 },
+    laneLabel: "LANE // 06 · GRID LOCK",
+  },
+];
 
 export function ProofBento() {
   const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start 85%", "end 15%"],
-  });
-
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 22,
-  });
-
-  // 3D Car Dash Trajectory values
-  const dashX = useTransform(smoothProgress, [0, 0.45], [-180, 0]);
-  const dashY = useTransform(smoothProgress, [0, 0.45], [60, 0]);
-  const dashZ = useTransform(smoothProgress, [0, 0.45], [140, 0]);
-  const dashRotateZ = useTransform(smoothProgress, [0, 0.45], [-8, 0]);
-  const gridOpacity = useTransform(smoothProgress, [0, 0.3], [0, 1]);
 
   return (
     <section
       ref={sectionRef}
       id="proof"
       className="relative overflow-hidden border-b-2 py-16 sm:py-24"
-      style={{ borderColor: "var(--border)", perspective: 1200 }}
+      style={{ borderColor: "var(--border)", perspective: 1400 }}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid gap-8 lg:grid-cols-12">
@@ -43,94 +73,75 @@ export function ProofBento() {
               Coding
             </h2>
             <p className="mt-2 text-sm text-[var(--soft)]">
-              Contest ratings, national hackathons, and research publications.
+              Competitive programming, national hackathons, and research publications.
             </p>
+            <div className="mt-4 flex items-center gap-2 rounded border border-[var(--border)] bg-[var(--paper-elevated)] p-2 font-mono-tech text-[10px] text-[var(--soft)]">
+              <Gauge className="h-3.5 w-3.5 text-[var(--accent)]" />
+              <span>3D VELOCITY DOCK // SPRING OVERLAP</span>
+            </div>
           </div>
 
           {/* 3D Car Dash Grid Container */}
-          <motion.div
-            style={{
-              x: dashX,
-              y: dashY,
-              z: dashZ,
-              rotateZ: dashRotateZ,
-              opacity: gridOpacity,
-              transformStyle: "preserve-3d",
-            }}
-            className="lg:col-span-9"
+          <div
+            className="grid gap-4 sm:grid-cols-2 lg:col-span-9 lg:grid-cols-3"
+            style={{ transformStyle: "preserve-3d" }}
           >
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {ACHIEVEMENTS.map((item) => {
-                const CardWrapper = item.url ? "a" : "div";
-                const linkProps = item.url
-                  ? { href: item.url, target: "_blank", rel: "noopener noreferrer" }
-                  : {};
+            {ACHIEVEMENTS.map((item, idx) => {
+              const trajectory = CAR_TRAJECTORIES[idx % CAR_TRAJECTORIES.length];
+              const CardWrapper = item.url ? "a" : "div";
+              const linkProps = item.url
+                ? { href: item.url, target: "_blank", rel: "noopener noreferrer" }
+                : {};
 
-                return (
-                  <TiltCard key={item.id} maxTilt={14}>
+              return (
+                <motion.div
+                  key={item.id}
+                  initial={trajectory.initial}
+                  whileInView={trajectory.inView}
+                  viewport={{ once: false, amount: 0.15 }}
+                  transition={trajectory.transition}
+                  style={{ transformStyle: "preserve-3d" }}
+                  className="h-full"
+                >
+                  <TiltCard maxTilt={14} className="h-full">
                     <CardWrapper
                       {...linkProps}
-                      className="group flex min-h-[13rem] flex-col justify-between p-5 text-inherit no-underline"
+                      className="group flex h-full min-h-[14rem] flex-col justify-between p-5 text-inherit no-underline"
                     >
                       <div>
-                        <div className="flex items-center justify-between">
-                          <span className="font-mono-tech text-[11px] font-bold uppercase text-[var(--soft)] group-hover:text-[var(--accent)]">
-                            {item.codeId}
+                        {/* Speed Lane Indicator */}
+                        <div className="flex items-center justify-between border-b pb-2" style={{ borderColor: "var(--border)" }}>
+                          <span className="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-[var(--accent)]">
+                            {trajectory.laneLabel}
                           </span>
-                          {item.url && <ArrowUpRight className="h-4 w-4" />}
+                          {item.url && <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />}
                         </div>
 
-                        <div className="mt-3 font-display text-4xl font-black tracking-tight text-[var(--ink)]">
-                          {item.metric}
+                        {/* Metric with Dynamic Counter */}
+                        <div className="mt-4 font-display text-4xl font-black tracking-tight text-[var(--ink)] sm:text-5xl">
+                          <AnimatedMetric value={item.metric} />
                         </div>
 
-                        <h3 className="mt-1 font-display text-sm font-black uppercase tracking-tight text-[var(--ink)]">
+                        <h3 className="mt-2 font-display text-sm font-black uppercase tracking-tight text-[var(--ink)]">
                           {item.title}
                         </h3>
 
-                        <p className="mt-0.5 font-mono-tech text-xs font-bold text-[var(--accent)]">
+                        <p className="mt-1 font-mono-tech text-xs font-bold text-[var(--accent)]">
                           {item.subtitle}
                         </p>
                       </div>
 
-                      <p className="mt-3 text-xs leading-relaxed text-[var(--soft)]">
-                        {item.detail}
-                      </p>
+                      <div className="mt-4 border-t pt-3" style={{ borderColor: "var(--border)" }}>
+                        <p className="text-xs leading-relaxed text-[var(--soft)]">
+                          {item.detail}
+                        </p>
+                      </div>
                     </CardWrapper>
                   </TiltCard>
-                );
-              })}
-            </div>
-
-            {/* Contest Highlights List */}
-            <div className="mt-10 border-t-2 pt-6" style={{ borderColor: "var(--border)" }}>
-              <h3 className="font-display text-lg font-black uppercase tracking-tight text-[var(--ink)]">
-                Key Recognitions &amp; Milestones
-              </h3>
-              <ul className="mt-4 space-y-2 text-sm text-[var(--soft)]">
-                <li className="flex gap-2">
-                  <span className="font-bold text-[var(--accent)]">■</span>
-                  <span><strong>Amazon ML Summer School 2025:</strong> Selected nationwide among the top 3.5% of 85,000+ engineering applicants.</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="font-bold text-[var(--accent)]">■</span>
-                  <span><strong>Qualcomm Snapdragon Multiverse Hackathon:</strong> Top 50 engineering team across India out of 800+ teams.</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="font-bold text-[var(--accent)]">■</span>
-                  <span><strong>Scopus-Indexed Wiley–Scrivener Book Chapter:</strong> Accepted publication on Dengue Disease Spread Prediction using Machine Learning.</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="font-bold text-[var(--accent)]">■</span>
-                  <span><strong>Social Winter of Code (SWoC) 2026:</strong> Secured Rank #29 among 4,000+ open-source contributors with 825 contribution points.</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="font-bold text-[var(--accent)]">■</span>
-                  <span><strong>Competitive Coding Streak:</strong> 750+ solved on LeetCode with an active 350+ consecutive day streak; 300+ on Codeforces (max rating 1229 Pupil).</span>
-                </li>
-              </ul>
-            </div>
-          </motion.div>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
