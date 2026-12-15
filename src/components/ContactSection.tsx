@@ -1,10 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, Copy, Github, Linkedin, Mail, Send, Terminal } from "lucide-react";
 import { motion } from "framer-motion";
+import { Check, Copy, Github, Linkedin, Mail, Send, Terminal } from "lucide-react";
 import { SITE_CONFIG } from "@/data/portfolio";
-import { TiltCard } from "./TiltCard";
 
 export function ContactSection() {
   const [name, setName] = useState("");
@@ -67,20 +66,13 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="relative overflow-hidden py-16 sm:py-24">
-      {/* 3D Infinite Kinetic Marquee Background */}
-      <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 select-none overflow-hidden opacity-10">
-        <motion.div
-          animate={{ x: [0, -1000] }}
-          transition={{ repeat: Infinity, duration: 25, ease: "linear" }}
-          className="whitespace-nowrap font-display text-7xl font-black uppercase tracking-tighter text-[var(--ink)] sm:text-9xl"
-        >
-          LET&apos;S BUILD SOMETHING IMPACTFUL · LET&apos;S BUILD SOMETHING IMPACTFUL ·
-        </motion.div>
-      </div>
-
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid gap-8 lg:grid-cols-12">
+    <section id="contact" className="py-16 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="contact-stage">
+          <div className="contact-marquee" aria-hidden="true">
+            <span>LET&apos;S BUILD SOMETHING IMPACTFUL&nbsp; · &nbsp;LET&apos;S BUILD SOMETHING IMPACTFUL&nbsp; · &nbsp;</span>
+          </div>
+          <div className="grid gap-8 lg:grid-cols-12">
           {/* Section Heading Tag */}
           <div className="lg:col-span-3">
             <span className="font-mono-tech text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
@@ -92,8 +84,8 @@ export function ContactSection() {
           </div>
 
           <div className="lg:col-span-9">
-            {/* Big 3D Contact Banner */}
-            <TiltCard className="p-6 sm:p-10" maxTilt={8}>
+            {/* Big Contact Banner */}
+            <motion.div className="retro-card contact-float p-6 sm:p-10" initial={{ opacity: 0, y: 40, rotateX: 12 }} whileInView={{ opacity: 1, y: 0, rotateX: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }} style={{ transformStyle: "preserve-3d" }}>
               <span className="font-mono-tech text-xs font-bold uppercase text-[var(--accent)]">
                 Direct Inquiries &amp; Opportunities
               </span>
@@ -117,7 +109,7 @@ export function ContactSection() {
                 <div className="mt-4 flex items-center gap-3">
                   <a
                     href={`mailto:${getAssembledEmail()}`}
-                    className="inline-flex items-center gap-2 rounded border-2 px-4 py-2 font-mono-tech text-xs font-bold uppercase transition-all hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-white"
+                    className="inline-flex items-center gap-2 rounded border-2 px-4 py-2 font-mono-tech text-xs font-bold uppercase transition-all hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-[var(--accent-contrast)]"
                     style={{ borderColor: "var(--border)", color: "var(--ink)" }}
                   >
                     <Mail className="h-4 w-4" />
@@ -126,7 +118,7 @@ export function ContactSection() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-2 rounded border-2 px-4 py-2 font-mono-tech text-xs font-bold uppercase transition-all hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-white"
+                    className="inline-flex items-center gap-2 rounded border-2 px-4 py-2 font-mono-tech text-xs font-bold uppercase transition-all hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-[var(--accent-contrast)]"
                     style={{ borderColor: "var(--border)", color: "var(--ink)" }}
                   >
                     {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
@@ -136,12 +128,12 @@ export function ContactSection() {
               )}
 
               {/* Social Quick Buttons */}
-              <div className="mt-8 flex flex-wrap gap-2 border-t-2 pt-6" style={{ borderColor: "var(--border)" }}>
+              <div className="mt-8 flex flex-wrap gap-2 pt-6 border-t-2" style={{ borderColor: "var(--border)" }}>
                 <a
                   href={SITE_CONFIG.socials.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded border-2 px-4 py-2 font-mono-tech text-xs font-bold uppercase transition-all hover:translate-y-[-2px] hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-white"
+                  className="inline-flex items-center gap-2 rounded border-2 px-4 py-2 font-mono-tech text-xs font-bold uppercase transition-all hover:translate-y-[-2px] hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-[var(--accent-contrast)]"
                   style={{ borderColor: "var(--border)", color: "var(--ink)" }}
                 >
                   <Github className="h-4 w-4" />
@@ -151,7 +143,7 @@ export function ContactSection() {
                   href={SITE_CONFIG.socials.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded border-2 px-4 py-2 font-mono-tech text-xs font-bold uppercase transition-all hover:translate-y-[-2px] hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-white"
+                  className="inline-flex items-center gap-2 rounded border-2 px-4 py-2 font-mono-tech text-xs font-bold uppercase transition-all hover:translate-y-[-2px] hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-[var(--accent-contrast)]"
                   style={{ borderColor: "var(--border)", color: "var(--ink)" }}
                 >
                   <Linkedin className="h-4 w-4" />
@@ -161,7 +153,7 @@ export function ContactSection() {
                   href={SITE_CONFIG.socials.leetcode}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded border-2 px-4 py-2 font-mono-tech text-xs font-bold uppercase transition-all hover:translate-y-[-2px] hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-white"
+                  className="inline-flex items-center gap-2 rounded border-2 px-4 py-2 font-mono-tech text-xs font-bold uppercase transition-all hover:translate-y-[-2px] hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-[var(--accent-contrast)]"
                   style={{ borderColor: "var(--border)", color: "var(--ink)" }}
                 >
                   <Terminal className="h-4 w-4" />
@@ -171,17 +163,17 @@ export function ContactSection() {
                   href={SITE_CONFIG.socials.codeforces}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded border-2 px-4 py-2 font-mono-tech text-xs font-bold uppercase transition-all hover:translate-y-[-2px] hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-white"
+                  className="inline-flex items-center gap-2 rounded border-2 px-4 py-2 font-mono-tech text-xs font-bold uppercase transition-all hover:translate-y-[-2px] hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-[var(--accent-contrast)]"
                   style={{ borderColor: "var(--border)", color: "var(--ink)" }}
                 >
                   <Terminal className="h-4 w-4" />
                   <span>Codeforces ↗</span>
                 </a>
               </div>
-            </TiltCard>
+            </motion.div>
 
             {/* Direct Message Form */}
-            <div className="retro-card mt-8 p-6 sm:p-8">
+            <motion.div className="retro-card mt-8 p-6 sm:p-8" initial={{ opacity: 0, y: 45, z: -40 }} whileInView={{ opacity: 1, y: 0, z: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.75, delay: 0.15, ease: [0.22, 1, 0.36, 1] }} style={{ transformStyle: "preserve-3d" }}>
               <span className="font-mono-tech text-xs font-bold uppercase text-[var(--accent)]">
                 Or Send a Direct Note
               </span>
@@ -261,7 +253,7 @@ export function ContactSection() {
                   <button
                     type="submit"
                     disabled={status === "submitting"}
-                    className="inline-flex items-center gap-2 rounded border-2 px-5 py-2.5 font-mono-tech text-xs font-bold uppercase text-white transition-all hover:translate-y-[-2px] disabled:opacity-50"
+                    className="inline-flex items-center gap-2 rounded border-2 px-5 py-2.5 font-mono-tech text-xs font-bold uppercase text-[var(--accent-contrast)] transition-all hover:translate-y-[-2px] disabled:opacity-50"
                     style={{
                       backgroundColor: "var(--accent)",
                       borderColor: "var(--accent)",
@@ -284,8 +276,9 @@ export function ContactSection() {
                   )}
                 </div>
               </form>
-            </div>
+            </motion.div>
           </div>
+        </div>
         </div>
       </div>
     </section>

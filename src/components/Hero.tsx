@@ -27,14 +27,12 @@ export function Hero({ onOpenResume }: HeroProps) {
     const h1 = h1Ref.current;
     const stack = stackRef.current;
 
-    // Helper for 3D extrusion text shadow in Electric Cobalt Blue
     const updateExtrusion = (dx: number, dy: number) => {
       if (!h1) return;
-      const steps = 14;
       const shadows: string[] = [];
-      for (let i = 1; i <= steps; i++) {
-        const x = (dx * i * 0.95).toFixed(1);
-        const y = (dy * i * 0.95).toFixed(1);
+      for (let step = 1; step <= 14; step++) {
+        const x = (dx * step * 0.95).toFixed(1);
+        const y = (dy * step * 0.95).toFixed(1);
         shadows.push(`${x}px ${y}px 0px var(--accent)`);
       }
       h1.style.textShadow = shadows.join(", ");
@@ -103,7 +101,7 @@ export function Hero({ onOpenResume }: HeroProps) {
           <div className="lg:col-span-7">
             {/* Status Pill */}
             <div
-              className="inline-flex items-center gap-2 rounded border-2 px-3 py-1 font-mono-tech text-xs font-semibold uppercase tracking-wider"
+              className="hidden"
               style={{
                 borderColor: "var(--border)",
                 backgroundColor: "var(--paper-elevated)",
@@ -120,14 +118,11 @@ export function Hero({ onOpenResume }: HeroProps) {
               </span>
             </div>
 
-            {/* Huge 3D Extruded Heading */}
             <h1
               ref={h1Ref}
-              className="mt-6 font-display text-5xl font-black uppercase tracking-tight text-[var(--ink)] transition-all sm:text-7xl lg:text-8xl"
-              style={{ lineHeight: 0.92 }}
+              className="hero-name-main mt-6 font-display font-black uppercase tracking-tight text-[var(--ink)]"
             >
-              <span className="block">Reddy</span>
-              <span className="block">Eswar Anush</span>
+              Reddy Eswar Anush
             </h1>
 
             {/* Editorial Lede with Bold Highlights */}
@@ -172,7 +167,7 @@ export function Hero({ onOpenResume }: HeroProps) {
               <button
                 type="button"
                 onClick={onOpenResume}
-                className="inline-flex items-center gap-2 rounded border-2 px-5 py-3 text-sm font-bold uppercase tracking-wider transition-all hover:translate-y-[-2px] hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-white"
+                className="inline-flex items-center gap-2 rounded border-2 px-5 py-3 text-sm font-bold uppercase tracking-wider transition-all hover:translate-y-[-2px] hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-[var(--accent-contrast)]"
                 style={{
                   borderColor: "var(--border)",
                   backgroundColor: "var(--paper-elevated)",
@@ -185,7 +180,7 @@ export function Hero({ onOpenResume }: HeroProps) {
 
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded border-2 px-4 py-3 text-sm font-bold uppercase tracking-wider transition-all hover:translate-y-[-2px] hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-white"
+                className="inline-flex items-center gap-2 rounded border-2 px-4 py-3 text-sm font-bold uppercase tracking-wider transition-all hover:translate-y-[-2px] hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-[var(--accent-contrast)]"
                 style={{
                   borderColor: "var(--border)",
                   backgroundColor: "transparent",

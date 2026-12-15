@@ -46,7 +46,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded p-1 text-[var(--soft)] hover:bg-[var(--accent)] hover:text-white"
+            className="rounded p-1 text-[var(--soft)] hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)]"
             aria-label="Close dialog"
           >
             <X className="h-5 w-5" />
@@ -83,7 +83,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
           <a
             href={SITE_CONFIG.resumePdfPath}
             download="Reddy_Eswar_Anush_Resume_Redacted_PLACEHOLDER.pdf"
-            className="inline-flex items-center gap-2 rounded border-2 px-4 py-2 font-mono-tech text-xs font-bold uppercase text-white hover:opacity-90"
+            className="inline-flex items-center gap-2 rounded border-2 px-4 py-2 font-mono-tech text-xs font-bold uppercase text-[var(--accent-contrast)] hover:opacity-90"
             style={{
               backgroundColor: "var(--accent)",
               borderColor: "var(--accent)",

@@ -22,7 +22,7 @@ export function Navbar() {
     <>
       <a
         href="#main-content"
-        className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-50 focus-visible:rounded focus-visible:border-2 focus-visible:border-black focus-visible:bg-[var(--accent)] focus-visible:px-4 focus-visible:py-2 focus-visible:text-sm focus-visible:font-bold focus-visible:text-white"
+        className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-50 focus-visible:rounded focus-visible:border-2 focus-visible:border-black focus-visible:bg-[var(--accent)] focus-visible:px-4 focus-visible:py-2 focus-visible:text-sm focus-visible:font-bold focus-visible:text-[var(--accent-contrast)]"
       >
         Skip to main content
       </a>
@@ -121,7 +121,7 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="rounded px-3 py-2 text-sm font-bold uppercase tracking-wider transition-colors hover:bg-[var(--accent)] hover:text-white"
+                  className="rounded px-3 py-2 text-sm font-bold uppercase tracking-wider transition-colors hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)]"
                   style={{ color: "var(--ink)" }}
                 >
                   {item.label}
